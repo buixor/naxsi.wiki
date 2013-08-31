@@ -13,7 +13,7 @@ As you will see bellow, AppScan is not able to find any vulnerabilities that it 
 
 == Raw results ==
 When running AppScan against demo.testfire.net with naxsi (set-up as forward proxy for this purpose), the following vulnerabilities will appear :
-[[Image:http://naxsi.googlecode.com/svn/wiki/appscanfull.png|appscanfull]
+[[Image:http://naxsi.googlecode.com/svn/wiki/appscanfull.png|appscanfull]]
 
 I won't make an exhaustive diff list between naxsi and raw results since, as you can expect, original scan results have a LOT of vulnerabilities, as this website is designed to show all the vulnerabilities AppScan can detect/exploit.
 
