@@ -9,15 +9,31 @@ BasicRule(s) are present at the location's configuration level. It is (most of t
   * wl:42,41,43 : Whitelist rules 42, 41 and 43
 '''mz:''' (MatchZones): Specify the zones (see below) in which the exception is allowed
 Existing Zones are the following :
-^      ^          ^
-| ARGS | GET args |
-| $ARGS_VAR | named GET argument |
-| HEADERS | HTTP Headers |
-| $HEADERS_VAR | named HTTP header |
-| BODY | POST args |
-| $BODY_VAR | named POST argument |
-| URL | The URL (before '?') |
-| FILE_EXT | Filename (in a multipart POST containing a file) |
+{|border="1"
+| ARGS 
+| GET args
+|-
+| $ARGS_VAR 
+| named GET argument 
+|-
+| HEADERS 
+| HTTP Headers 
+|-
+| $HEADERS_VAR 
+| named HTTP header 
+|-
+| BODY 
+| POST args 
+|-
+| $BODY_VAR 
+| named POST argument 
+|-
+| URL 
+| The URL (before '?') 
+|-
+| FILE_EXT 
+| Filename (in a multipart POST containing a file) 
+|-}
 A zone can be suffixed with "|NAME", meaning the rule matched in the name of the variable, but not its content.
 ====== Whitelist Examples ======
 Totally disable rule #1000 for this location.
@@ -40,4 +56,3 @@ Disable rule #1000 in all GET arguments for url '/bar' :
 Disable rule #1000 in all GET argument NAMES (only name, not content) :
  
  BasicRule wl:1000 "mz:ARGS|NAME";
-
