@@ -6,39 +6,39 @@ This page assumes you already know how to properly configure nginx without naxsi
 /etc/nginx/nginx.conf :
 
 <code>
-user www-data; 
-
-worker_processes  1;
-
-worker_rlimit_core  500M;
-working_directory   /tmp/;
-
-error_log  /var/log/nginx/error.log;
-pid        /var/run/nginx.pid;
-
-
-events {
-    worker_connections  1024;
-    use epoll;
-    # multi_accept on;
-}
-
-http {
-    include        /etc/nginx/naxsi_core.rules;
-    include       /etc/nginx/mime.types;
-    server_names_hash_bucket_size 128;
-    access_log  /var/log/nginx/access.log;
-
-    sendfile        on;
-    keepalive_timeout  65;
-    tcp_nodelay        on;
-
-    gzip  on;
-    gzip_disable "MSIE [1-6]\.(?!.*SV1)";
-    include /etc/nginx/sites-enabled/*;
-}
+ user www-data; 
+ 
+ worker_processes  1;
+ 
+ worker_rlimit_core  500M;
+ working_directory   /tmp/;
+ 
+ error_log  /var/log/nginx/error.log;
+ pid        /var/run/nginx.pid;
+ 
+ 
+ events {
+     worker_connections  1024;
+     use epoll;
+     # multi_accept on;
+ }
+ 
+ http {
+     include        /etc/nginx/naxsi_core.rules;
+     include       /etc/nginx/mime.types;
+     server_names_hash_bucket_size 128;
+     access_log  /var/log/nginx/access.log;
+ 
+     sendfile        on;
+     keepalive_timeout  65;
+     tcp_nodelay        on;
+ 
+     gzip  on;
+     gzip_disable "MSIE [1-6]\.(?!.*SV1)";
+     include /etc/nginx/sites-enabled/*;
+ }
 </code>
-
+ 
 Notice the /etc/nginx/naxsi_core.rules include. This is the only thing you need to add to your existing //http {}// section if you already have a configuration.
 
 naxsi_core.rules is provided in the project (naxsi_config/), and contains naxsi rules. As you might notice, these are not signatures, in the classic WAF sense, but simple "score rules", ie :
