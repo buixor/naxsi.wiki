@@ -5,7 +5,7 @@ This page assumes you already know how to properly configure nginx without naxsi
 
 /etc/nginx/nginx.conf :
 
-<code>
+----
 user www-data; \\
 worker_processes  1;\\
  
@@ -36,7 +36,7 @@ worker_processes  1;\\
      gzip_disable "MSIE [1-6]\.(?!.*SV1)";
      include /etc/nginx/sites-enabled/*;
  }
-</code>
+----
  
 Notice the /etc/nginx/naxsi_core.rules include. This is the only thing you need to add to your existing //http {}// section if you already have a configuration.
 
