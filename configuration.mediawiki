@@ -58,8 +58,8 @@ If you enabled naxsi extensive log [[naxsilogs#NAXSI_EXLOG]], you will have more
  BasicRule wl:1011 "mz:$HEADERS_VAR:cookie";
 
 The percentages that appear in the comments above the exception correspond to :
- * The ratio of this exception among all the exceptions triggered
- * The ratio of the number of peers that triggered this exception among all peers
+* The ratio of this exception among all the exceptions triggered
+* The ratio of the number of peers that triggered this exception among all peers
 Those two indicators are of great help to differentiate false positives from real attacks.
 Usually, an exception with a very low percentage indicates a real exception.
 On the other hand, if your website doesn't drive much traffic and is publicly exposed, the learning might be biased by the fact that, even if the sea is full of fishes, the ratio of malevolent bots versus legitimate users is so low that hack attempts would be classified as false positives.
