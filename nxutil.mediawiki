@@ -5,50 +5,50 @@ nx_util supports options for three different functions :
   * Generating naxsi whitelists from events,
   * Generating html reports representing activity over the specified period.
 ====== EXAMPLES ======
-**nx_util -d mysite -l /var/log/nginx/mysite.error.log**
+'''nx_util -d mysite -l /var/log/nginx/mysite.error.log'''
 This tells nx_util to parse the nginx-naxsi error log /var/log/nginx/mysite.error.log , extract NAXSI_FMT and NAXSI_EXLOG events, and store them into the sqlite database 'mysite'.
-**nx_util -d mysite -o**
+'''nx_util -d mysite -o'''
 This tells nx_util to display the generated whitelists from database //mysite// to stdout.
-**nx_util -d mysite -H mysite.report**
+'''nx_util -d mysite -H mysite.report'''
 This tells nx_util to generate a html report of events from mysite, putting the resulting files to the directory mysite.report
-**nx_util -l /var/log/nginx/*error*log* -f "country = FR"**
+'''nx_util -l /var/log/nginx/*error*log* -f "country = FR"'''
 nx_util will import events from all files matching the /var/log/nginx/*error*log* string, but will only import events for which originating country is France. You can find detailed notes about filters in the FILTERS section below.
 ====== OPTIONS ======
-** -l FILES **
+''' -l FILES '''
 Process supplied nginx-naxsi log files. Space-separated list of files and regular expressions as well. If no file name is specified, stdin is used to read log lines.
-** -H DIR **
+''' -H DIR '''
 Outputs a html static report to the directory. Python-geoip is required for the world-map section.
-** -f FILTER **
+''' -f FILTER '''
 Specify one or multiple filters to apply to events. The ip, uri, date, server, zone, var_name, id, content, country keywords can be used, along with the operators =, !=, =~, (and >, >, <=, >= for dates). Note that python-geoip is required for country-filters.
-** -o **
+''' -o '''
 Outputs generated whitelists to stdout. If NAXSI_EXLOG data is present, it will be integrated to output.
-** -d db_name **
+''' -d db_name '''
 Specify the name of the sqlite3 database to use. By default, nx_util will append data to the database called naxsi_sig in the current directory.
-** -c config-file **
+''' -c config-file '''
 config-file specifies directories for sqlite databases and static files used to generate reports. It provides path to naxsi rules as well, to embellish whitelists output.
 ====== FILTERS ======
 nx_util offers a very primitive language for filtering events that aims at lower false-positive rate when doing learning (by restricting events on country, periods etc.). Provide focused reports whenever you whish to investigate a specific event.
 Filters need to be supplied with -f argument, are quoted, and support various keywords : ip, date, server, uri, zone, var_name, id, content, country, as well as some simple operators : <nowiki>=, !=, <=, >=, =~</nowiki>
-** Supported keywords **
+''' Supported keywords '''
 ip is a string representation of the client ip, and supports <nowiki>=, !=, =~ </nowiki> operators :
-** -f 'ip = 8.8.8.8'** : 
+''' -f 'ip = 8.8.8.8'''' : 
 Only events from IP 8.8.8.8 will be analyzed.
-** -f 'ip =~ 8.*'** : 
+''' -f 'ip =~ 8.*'''' : 
 Only events from IPs starting by a '8' will be analyzed.
-** -f 'ip != 1.1.1.1'** : 
+''' -f 'ip != 1.1.1.1'''' : 
 Events from 1.1.1.1 will not be analyzed.
-**date** is a string representation of the date, in the format YYYY-MM-DD HH:MM:SS. Note that lastweek and lastmonth values can be used as shortcuts for now() - (60*60*24*7) and now() - (60*60*24*30). As well, date supports the > and < operators :
-** -f 'date > lastmonth and date < lastweek'** : 
+'''date''' is a string representation of the date, in the format YYYY-MM-DD HH:MM:SS. Note that lastweek and lastmonth values can be used as shortcuts for now() - (60*60*24*7) and now() - (60*60*24*30). As well, date supports the > and < operators :
+''' -f 'date > lastmonth and date < lastweek'''' : 
 Will select events that are newer than 30 days and older than 7 days.
 When using a full date for comparisons, it needs to be quoted : -f 'date >= "2013-01-01 00:00:00"' will select events newer than 1st Jan of 2013.
 server corresponds to the "Host" http header.
 uri corresponds to the requested uri.
-** -f 'uri =~ ^/.*foo$' ** :
+''' -f 'uri =~ ^/.*foo$' ''' :
 Will select events whith an url starting with a '/' and ending with 'foo'.
 zone corresponds to the zone in which the event happened. It can be useful when troubleshooting specific events.
-** -f "zone = BODY" ** : 
+''' -f "zone = BODY" ''' : 
 Will only select events that happened in a POST/PUT body.
-**id** corresponds to the naxsi-rule ID that matched. It supports >, <, >= and <= operators.
+'''id''' corresponds to the naxsi-rule ID that matched. It supports >, <, >= and <= operators.
 var_name corresponds to the variable name in which the event occured.
 content can only be used when importing naxsi_exlog events. Content refers to offending data captured from the http request.
 country is the two-letter country code representation of the client's IP. It requires the GeoIP module to be used :
@@ -68,11 +68,11 @@ If you enable $naxsi_extensive_log in your location, nx_util will include extra 
 
 After the original comment line, another one was added. The quoted string corresponds to the actual content of the variable that triggered the exception, helping you to distinguish false positives.
 ====== EXAMPLES ======
-**cat foobar.log | nx_util -l -o -H test1**
+'''cat foobar.log | nx_util -l -o -H test1'''
 nx_util reads events from stdin, then generates whitelists to stdout (-o) and html report to directory "test1" (-H)
-**nx_util -l /var/log/nginx/*error.log -H test1 -f "date > lastweek"**
+'''nx_util -l /var/log/nginx/*error.log -H test1 -f "date > lastweek"'''
 nx_util will read all log files from /var/log/nginx directory and create a html report of last week events to directory "test1"
-**nx_util -d allsites -i -l /var/log/nginx/*error.log -H test1 -f "date > lastweek"**
+'''nx_util -d allsites -i -l /var/log/nginx/*error.log -H test1 -f "date > lastweek"'''
 nx_util will append last week events from all files in /var/log/nginx/*error.log to the database allsites.
 ====== BUGS ======
 The filters mechanism is extremely primitive and might be subject to bugs if you attempt to create some complex filters.

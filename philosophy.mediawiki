@@ -8,9 +8,9 @@ If you are using common web applications 'out of the box', you might as well fin
 ====== Naxsi Pro's and Con's ======
 Naxsi relies on a positive model, which has multiple advantages, but comes with some extra constraints :
 Pro's :
-  * **Fast** : Minimalist, Lightweight runtime processing
-  * **Resilient** : Signature-less design allows improved resilience against obfuscated / complex attacks [[NaxsiVSObfuscated]]
-  * **Update independent** : Signature-less design allows sustainable security, even without updates
+  * '''Fast''' : Minimalist, Lightweight runtime processing
+  * '''Resilient''' : Signature-less design allows improved resilience against obfuscated / complex attacks [[NaxsiVSObfuscated]]
+  * '''Update independent''' : Signature-less design allows sustainable security, even without updates
 Con's :
-  * **Configuration** : Positive approach requires a heavier whitelisting process than negative model
-  * **Not Idiot Proof** : As Naxsi behaves like a network firewall, if you are setting up too laxist rules, your web application will not be protected correctly
+  * '''Configuration''' : Positive approach requires a heavier whitelisting process than negative model
+  * '''Not Idiot Proof''' : As Naxsi behaves like a network firewall, if you are setting up too laxist rules, your web application will not be protected correctly

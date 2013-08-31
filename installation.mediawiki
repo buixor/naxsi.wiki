@@ -34,7 +34,7 @@ my personal "building" options being here :
  --without-mail_imap_module --without-http_uwsgi_module \
  --without-http_scgi_module --with-ipv6 --prefix=/usr
 
-**/!\ IMPORTANT /!\**
+'''/!\ IMPORTANT /!\'''
 You need to remember this if you are new to Nginx compilation :
 NGINX will decide the order of modules according the order of the module's directive in nginx's ./configure. So, no matter what (except you really know what you are doing) put naxsi first in your ./configure.
 If you don't do so, you might run into various problems, from random / unpredictable behaviors to non-effective WAF.

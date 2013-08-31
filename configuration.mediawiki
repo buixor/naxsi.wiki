@@ -71,4 +71,4 @@ This will imports and generate whitelists only from events coming from French IP
 ====== Applying whitelists ======
 Once generated, you can directly include them in your location, and reload nginx.
 If you repeat the same navigation scenario, you will not see exceptions appear anymore.
-Naxsi whitelist (along with naxsi configuration), is always **location** specific. As well, naxsi will not handle internal requests.
+Naxsi whitelist (along with naxsi configuration), is always '''location''' specific. As well, naxsi will not handle internal requests.

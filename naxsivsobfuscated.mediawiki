@@ -14,7 +14,7 @@ Decoded :
  select#foo
  1,2,current_user
 
-STATUS : **BLOCKED**
+STATUS : '''BLOCKED'''
 Explanation :
   * Multiple SQL keywords
   * SQL comments
@@ -27,7 +27,7 @@ Decoded :
  
  FromDate=a1'+or&ToDate=<>amount+and'
 
-STATUS : **BLOCKED**
+STATUS : '''BLOCKED'''
 Explanation : 
   * Multiple quotes
   * <> Signs
@@ -35,7 +35,7 @@ Explanation :
  
  after=1 AND (select DCount(last(username)&after=1&after=1) from users where username='ad1min')&before=d
 
-STATUS : **BLOCKED**
+STATUS : '''BLOCKED'''
 Explanation :
   * Multiple SQL keywords
   * Multiple parenthesis
@@ -45,7 +45,7 @@ Explanation :
  
  ToDate=1'UNION/*!0SELECT user,2,3,4,5,6,7,8,9/*!0from/*!0mysql.user/*-
 
-STATUS : **BLOCKED**
+STATUS : '''BLOCKED'''
 Explanation :
   * Multiple SQL keywords
   * SQL comments
@@ -56,7 +56,7 @@ Explanation :
  Cookie: ASP.NET_SessionId=c0tx0o455d0b10ylsdr03m55; amSessionId=14408158863; amUserInfo=UserName=YWRtaW4=&
  Password=JyBvciAnMSc9JzEnLS0=; amUserId=1 union select username,password,3,4 from users
 
-STATUS : **BLOCKED**
+STATUS : '''BLOCKED'''
 Explanation :
   * Multiple SQL keywords
   * Multiple commas
@@ -84,7 +84,7 @@ Decoded :
  ...
  like/*!31337table_name*/,3 from information_schema.tables...
 
-STATUS : **BLOCKED**
+STATUS : '''BLOCKED'''
 Explanation :
   * Multiple SQL keywords
   * SQL comments
@@ -99,7 +99,7 @@ Decoded :
  select 1,2,database#sqlmap
  () 
 
-STATUS : **BLOCKED**
+STATUS : '''BLOCKED'''
 Explanation :
   * Multiple SQL keywords
   * Uncommon characters : `.. # , ()`
@@ -123,7 +123,7 @@ Decoded :
  ...
  select 0x00, 0x41 not like/*!00000table_name*/,3 from information_schema.tables limit 1
 
-STATUS : **BLOCKED**
+STATUS : '''BLOCKED'''
 Explanation :
   * Multiple SQL keywords
   * SQL comments
@@ -132,7 +132,7 @@ Explanation :
  
  http://www.modsecurity.org/testphp.vulnweb.com/listproducts.php?artist=1%0bAND(SELECT%0b1%20FROM%20mysql.x)
 
-STATUS : **BLOCKED**
+STATUS : '''BLOCKED'''
 Explanation :
   * Multiple SQL keywords
 == Final WORD ==

@@ -34,7 +34,7 @@ Client 127.0.0.1 request to server 127.0.0.1 did trigger the rule 1302 in the va
 ====== NAXSI_EXLOG ======
 NAXSI_EXLOG is a complement to [[naxsilogs#NAXSI_FMT]]. Along with exceptions, it contains actual content of the matched request.
 While NAXSI_FMT only contains IDs and location of exception, NAXSI_EXLOG provides actual content, allowing you to easily decide if it's a false positive or not. [[nxutil]] uses this at his advantage.
-Extensive log is enabled by adding the following line in your server {} section but **out** of your location.
+Extensive log is enabled by adding the following line in your server {} section but '''out''' of your location.
  
  set $naxsi_extensive_log 1;
 
