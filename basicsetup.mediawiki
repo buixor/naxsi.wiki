@@ -6,9 +6,8 @@ This page assumes you already know how to properly configure nginx without naxsi
 /etc/nginx/nginx.conf :
 
 <code>
- user www-data; 
- 
- worker_processes  1;
+user www-data; \\
+worker_processes  1;\\
  
  worker_rlimit_core  500M;
  working_directory   /tmp/;
