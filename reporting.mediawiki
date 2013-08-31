@@ -1,4 +1,3 @@
-Transforming reporting.mediawiki
 [[nxutil]] can generate html reports with option -H :
  
  nx_util.py -v3  -l /var/log/nginx/*error.log -H /var/www/html/report-1.6.2013.html

@@ -1,4 +1,3 @@
-Transforming Home.mediawiki
 Welcome to naxsi wiki !
   * [[Philosophy|Understand naxsi's philosophy & design (READ FIRST)]]
 **Tutorials**

@@ -1,4 +1,3 @@
-Transforming whitelists.mediawiki
 ====== BasicRule ======
 BasicRule(s) are present at the location's configuration level. It is (most of the time) used to create whitelists. BasicRule syntax is :
  

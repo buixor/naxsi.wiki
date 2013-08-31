@@ -1,4 +1,3 @@
-Transforming basicsetup.mediawiki
 ====== Initial setup ======
 Let's take the first step to use : setting up learning mode for your website !
 This page assumes you already know how to properly configure nginx without naxsi and make it work.

@@ -1,4 +1,3 @@
-Transforming installation.mediawiki
 You can install nginx+naxsi either from packages (available from official repositories on debian, freebsd, netbsd) or directly from source.
 As Nginx does not yet support runtime module loading, lot of people will choose compiling from source to avoid package maintainers delay.
 ====== Installation from packages ======

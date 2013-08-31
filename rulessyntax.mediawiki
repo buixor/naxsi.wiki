@@ -1,4 +1,3 @@
-Transforming rulessyntax.mediawiki
 **Match pattern** can be a regular expression or a string match :
   * "rx:foo|bar" : will match foo or bar
   * "str:foo|bar" : will match "foo|bar"

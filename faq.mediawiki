@@ -1,4 +1,3 @@
-Transforming faq.mediawiki
 ====== nx_util ======
   * **Nx_util takes a lot of time to generate whitelists on some machines ?**
 Please check you sqlite version and python versions.

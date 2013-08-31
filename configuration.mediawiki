@@ -1,4 +1,3 @@
-Transforming configuration.mediawiki
 ====== A quick note on whitelist generation ======
 Whitelist generation process should be iterative.
 The first step is usually to generate a bit of legitimate traffic, to raise all the obvious exceptions, then generate a first set of whitelists. Once you put these whitelists in production, the concerned exceptions will not be raised/logged anymore.
