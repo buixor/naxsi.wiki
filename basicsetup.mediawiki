@@ -32,7 +32,7 @@ You can see more about rules syntax at [[MainRule_Syntax]]
 Now, let's have a look at my /etc/nginx/site-enabled/default :
  server {
  proxy_set_header Proxy-Connection "";
- listen       *:80;
+ listen*:80;
  access_log  /tmp/nginx_access.log;
  error_log  /tmp/nginx_error.log debug;
  location / {
@@ -56,10 +56,10 @@ The naxsi's configuration itself is in the file /etc/nginx/mysite.rules :
  CheckRule "$EVADE >= 4" BLOCK;
  CheckRule "$XSS >= 8" BLOCK;
 With the following setup :
-  * Naxsi will be enabled
-  * Naxsi will not block any requests (while LearningMode is active)
-  * To-be-blocked requests will generate event logs in your location's error.log file
+* Naxsi will be enabled
+* Naxsi will not block any requests (while LearningMode is active)
+* To-be-blocked requests will generate event logs in your location's error.log file
 Exception do look like (let's request [[http://127.0.0.1/?a=<]])
- 2013/05/30 20:09:43 [error] 8404#0: *3 NAXSI_FMT: ip=127.0.0.1&server=127.0.0.1&uri=/&learning=0&vers=0.50&total_processed=3&total_blocked=1&zone0=ARGS&id0=1302&var_name0=a, client: 127.0.0.1, server: , request: "GET /?a=< HTTP/1.0", host: "127.0.0.1"
+ 2013/05/30 20:09:43 [error] 8404#0:*3 NAXSI_FMT: ip=127.0.0.1&server=127.0.0.1&uri=/&learning=0&vers=0.50&total_processed=3&total_blocked=1&zone0=ARGS&id0=1302&var_name0=a, client: 127.0.0.1, server: , request: "GET /?a=< HTTP/1.0", host: "127.0.0.1"
 Once you get this kind of lines in your error log, you have naxsi running in [LearningMode], congrats !
 You can now move to [[configuration|Generating Whitelists]] and/or [[reporting|Generating Reporting]] :)

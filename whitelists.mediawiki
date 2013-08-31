@@ -4,9 +4,9 @@ BasicRule(s) are present at the location's configuration level. It is (most of t
  BasicRule wl:ID [mz:[$URL:target_url]|[match_zone]|[$ARGS_VAR:varname]|[$BODY_VARS:varname]|[$HEADERS_VAR:varname]|[NAME]]
 
 '''wl:ID''' (WhiteList): Which rule ID(s) are whitelisted. Possible syntaxes :
-  * wl:0 : Whitelist all rules
-  * wl:42 : Whitelist rule #42
-  * wl:42,41,43 : Whitelist rules 42, 41 and 43
+* wl:0 : Whitelist all rules
+* wl:42 : Whitelist rule #42
+* wl:42,41,43 : Whitelist rules 42, 41 and 43
 '''mz:''' (MatchZones): Specify the zones (see below) in which the exception is allowed
 Existing Zones are the following :
 {|border="1"

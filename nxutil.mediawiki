@@ -1,9 +1,9 @@
 nx_util processes nginx-naxsi log files to generate white-lists or html reports.
 It stores NAXSI_FMT/NAXSI_EXLOG events to a sqlite database, and uses it to generate both whitelists and reports. The user can supply filters to reduce false positives or reduce the scope of the html reports.
 nx_util supports options for three different functions :
-  * Importing filtered events (from logs, gzipped logs or stdin),
-  * Generating naxsi whitelists from events,
-  * Generating html reports representing activity over the specified period.
+* Importing filtered events (from logs, gzipped logs or stdin),
+* Generating naxsi whitelists from events,
+* Generating html reports representing activity over the specified period.
 ====== EXAMPLES ======
 '''nx_util -d mysite -l /var/log/nginx/mysite.error.log'''
 This tells nx_util to parse the nginx-naxsi error log /var/log/nginx/mysite.error.log , extract NAXSI_FMT and NAXSI_EXLOG events, and store them into the sqlite database 'mysite'.
@@ -58,8 +58,8 @@ Option -o is used to generate whitelists from events. Typical output looks like 
  
  BasicRule wl:1005 "mz:$HEADERS_VAR:cookie";
 Each suggested whitelist has two lines :
-  * The first one indicates the total number of times this event was triggered, its ratio amongst the total number of exceptions, along with the number of unique peers that triggered the event, and the ratio amongst all unique peers that triggered events. If your nx_util.conf file contains a valid path to naxsi rules, you will as well get a human readable explanation of the event.
-  * The second line is the whitelist itself, in a format that naxsi can understand.
+* The first one indicates the total number of times this event was triggered, its ratio amongst the total number of exceptions, along with the number of unique peers that triggered the event, and the ratio amongst all unique peers that triggered events. If your nx_util.conf file contains a valid path to naxsi rules, you will as well get a human readable explanation of the event.
+* The second line is the whitelist itself, in a format that naxsi can understand.
 Those whitelists should be included (either directly or via nginx's include directive) to your configuration, directly into the location where naxsi is activated.
 If you enable $naxsi_extensive_log in your location, nx_util will include extra data in the whitelists, such as :
  

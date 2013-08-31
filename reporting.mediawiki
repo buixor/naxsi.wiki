@@ -17,11 +17,11 @@
  06/01/2013 03:16:56 Finished HTML report generation
 
 HTML reports contains :
-  * An history graph of events over time :
+* An history graph of events over time :
 {{timeline.png}}
-  * Hit repartition category :
+* Hit repartition category :
 {{camembert.png}}
-  * Map of attackers (requires python-geoip)
+* Map of attackers (requires python-geoip)
 {{map.png}}
 You can use [[nxutil]]'s filters to generate specific reports (see [[nxutil]] manual for details) :
  

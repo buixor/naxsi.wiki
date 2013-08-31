@@ -16,9 +16,9 @@ Decoded :
 
 STATUS : '''BLOCKED'''
 Explanation :
-  * Multiple SQL keywords
-  * SQL comments
-  * Uncommon characters : `, # *`
+* Multiple SQL keywords
+* SQL comments
+* Uncommon characters : `, #*`
 == Bypass #2 : Vladimir Vorontsov ==
  
  FromDate=a1%27+or&ToDate=%3C%3Eamount+and%27
@@ -29,28 +29,28 @@ Decoded :
 
 STATUS : '''BLOCKED'''
 Explanation : 
-  * Multiple quotes
-  * <> Signs
+* Multiple quotes
+* <> Signs
 == Bypass #3 : PT Research ==
  
  after=1 AND (select DCount(last(username)&after=1&after=1) from users where username='ad1min')&before=d
 
 STATUS : '''BLOCKED'''
 Explanation :
-  * Multiple SQL keywords
-  * Multiple parenthesis
-  * Multiple quotes
-  * Naxsi is immune to splitting attacks
+* Multiple SQL keywords
+* Multiple parenthesis
+* Multiple quotes
+* Naxsi is immune to splitting attacks
 == Bypass #4 : Ahmad Maulana ==
  
  ToDate=1'UNION/*!0SELECT user,2,3,4,5,6,7,8,9/*!0from/*!0mysql.user/*-
 
 STATUS : '''BLOCKED'''
 Explanation :
-  * Multiple SQL keywords
-  * SQL comments
-  * Multiple quotes
-  * Uncommon characters : `, !`
+* Multiple SQL keywords
+* SQL comments
+* Multiple quotes
+* Uncommon characters : `, !`
 == Bypass #5 : Travis Lee ==
  
  Cookie: ASP.NET_SessionId=c0tx0o455d0b10ylsdr03m55; amSessionId=14408158863; amUserInfo=UserName=YWRtaW4=&
@@ -58,9 +58,9 @@ Explanation :
 
 STATUS : '''BLOCKED'''
 Explanation :
-  * Multiple SQL keywords
-  * Multiple commas
-  * This one is really interesting, as mod_security was bypassed, not because of the pattern, but because of its location (Cookie Headers)
+* Multiple SQL keywords
+* Multiple commas
+* This one is really interesting, as mod_security was bypassed, not because of the pattern, but because of its location (Cookie Headers)
 == Bypass #6 : Roberto Salgado ==
  
  http://www.modsecurity.org/testphp.vulnweb.com/artists.php?artist=-
@@ -86,9 +86,9 @@ Decoded :
 
 STATUS : '''BLOCKED'''
 Explanation :
-  * Multiple SQL keywords
-  * SQL comments
-  * uncommon characters : `# , !`
+* Multiple SQL keywords
+* SQL comments
+* uncommon characters : `# , !`
 == Bypass #7 : Sqlmap Developers ==
  
  http://www.modsecurity.org/testphp.vulnweb.com/artists.php?artist=%40%40new%20union%23sqlmapsqlmap...%0Aselect%201,2,database%23sqlmap%0A%28%29 
@@ -101,8 +101,8 @@ Decoded :
 
 STATUS : '''BLOCKED'''
 Explanation :
-  * Multiple SQL keywords
-  * Uncommon characters : `.. # , ()`
+* Multiple SQL keywords
+* Uncommon characters : `.. # , ()`
 == Bypass #8 : HackPlayers ==
  
  http://www.modsecurity.org/testphp.vulnweb.com/artists.php?artist=-
@@ -125,15 +125,15 @@ Decoded :
 
 STATUS : '''BLOCKED'''
 Explanation :
-  * Multiple SQL keywords
-  * SQL comments
-  * Uncommon characters : `# , ! `
+* Multiple SQL keywords
+* SQL comments
+* Uncommon characters : `# , ! `
 == Bypass #9 : Georgi Geshev ==
  
  http://www.modsecurity.org/testphp.vulnweb.com/listproducts.php?artist=1%0bAND(SELECT%0b1%20FROM%20mysql.x)
 
 STATUS : '''BLOCKED'''
 Explanation :
-  * Multiple SQL keywords
+* Multiple SQL keywords
 == Final WORD ==
 All those tests where realized on a 'out of the box' naxsi. I did no customization nor any modifications 

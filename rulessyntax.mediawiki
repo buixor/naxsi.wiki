@@ -1,6 +1,6 @@
 '''Match pattern''' can be a regular expression or a string match :
-  * "rx:foo|bar" : will match foo or bar
-  * "str:foo|bar" : will match "foo|bar"
+* "rx:foo|bar" : will match foo or bar
+* "str:foo|bar" : will match "foo|bar"
 Using plain string match when possible is recommended, as it's faster.
 All strings must be lowercase, naxsi's matches are case insensitive.
 '''msg''' is a string describing the pattern, and is used by [[nxutil]] to help comprehension of matches, ie "msg:sql keywords".
