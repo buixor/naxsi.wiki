@@ -13,7 +13,7 @@ As you will see bellow, AppScan is not able to find any vulnerabilities that it 
 
 == Raw results ==
 When running AppScan against demo.testfire.net with naxsi (set-up as forward proxy for this purpose), the following vulnerabilities will appear :
-[[Image:http://naxsi.googlecode.com/svn/wiki/appscanfull.png|appscanfull]]
+[[Images/appscanfull.png|appscanfull]]
 
 I won't make an exhaustive diff list between naxsi and raw results since, as you can expect, original scan results have a LOT of vulnerabilities, as this website is designed to show all the vulnerabilities AppScan can detect/exploit.
 
@@ -22,8 +22,8 @@ Let's go through all the "remaining" bugs :
 == Blind SQL Injections ==
 The scan result shows at least 2 Blind SQL Injection remaining. Actually, the attack pattern used by AppScan is the following :
 
-[[Image:http://naxsi.googlecode.com/svn/wiki/appscandetails1.png|details 1]]
-[[Image:http://naxsi.googlecode.com/svn/wiki/appscandetails2.png|details 2]]
+[[Images/appscandetails1.png|details 1]]
+[[Images/appscandetails2.png|details 2]]
 
 
 _First test pattern :_
@@ -40,8 +40,7 @@ _Second test pattern:_
 
 decoded to :
 
-`before=1234 and 7659=7659`
- 
+ `before=1234 and 7659=7659`
 
 '''Conclusion :''' Appscan is able to detect the vulnerability, but will not be able to exploit it. It was detected because a very benign pattern is enough to make the code run into an unexpected behavior.
 
@@ -57,7 +56,7 @@ Here, AppScan was able to detect the vulnerabilities, because most of the used c
 
 During the scan, AppScan was able to detect several "Database Error Pattern" (read : MSSQL/MySQL/... error messages in webpage)
 
-[[Image:http://naxsi.googlecode.com/svn/wiki/appscandetails3.png|details 3]]
+[[Images/appscandetails3.png|details 3]]
 
 _Test pattern:_
  `100116014WFXSSProbe` (The 100116014 part is random and is used by AppScan to 'find back' the injected data in the webpage)
