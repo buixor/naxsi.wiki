@@ -19,4 +19,4 @@ Welcome to naxsi wiki !
 * [[naxsivsobfuscated|Naxsi behavior Vs obfuscated / complex patterns]]
 * [[naxsibenchmarks|Naxsi benchmarks (performances)]]
 * [[3rdparty|Naxsi articles & papers, here and there]]
-* [[todo|Stuff left to do in the wiki]]
+
