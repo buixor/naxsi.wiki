@@ -8,9 +8,12 @@ Once this is done, learning can continue from your usual traffic. You should the
 It is a good idea, for the initial learning, to setup naxsi as a reverse proxy to the existing website, and generate legitimate traffic with your browser on it (http://127.0.0.1), and/or edit your /etc/hosts to make your site point to 127.0.0.1. It will allow to test naxsi on the real site, while generating a first set of whitelists.
 
 ====== Generating whitelists from logs ======
-Whitelists are generated from logs, using [[nxutil]].
 
-I am the only one generating traffic for the website, and did just a very quick navigation.
+Whitelists are created from logs. This can be done either manually, or using an automated tool like [[nxutil]]. This page will only cover [[nxutil]] usage. To write rules by yourself, and for overall understanding of naxsi rules & configuration, please see the [[rulessyntax]] [[whitelists]] and [[naxsilogs]] pages.
+
+When the site is simple, manually creating the whitelist is a good solution. [[nxutil]] remains a simple tool, and you should not rely solely on it.
+
+I am the only one generating traffic for a website, and did just a very quick navigation.
 We can generate whitelists from log files, with -o option :
  
  $ nx_util.py  -l /tmp/*.log -o
@@ -57,7 +60,7 @@ Those three rules can be even be written like this :
  
  BasicRule wl:1011 "mz:$HEADERS_VAR:cookie";
 
-If you enabled naxsi extensive log [[naxsilogs#NAXSI_EXLOG]], you will have more detailed output, including sample data that triggered the exception :
+If you enabled naxsi extensive log [[naxsilogs#naxsi_exlog]], you will have more detailed output, including sample data that triggered the exception :
  
  # total_count:18 (33.33%), peer_count:1 (100.0%) | parenthesis, probable sql/xss
  #exemple (from exlog) : 'csrftoken=...; __utma=96...; __utmb=969...; __utmc=96992031;
