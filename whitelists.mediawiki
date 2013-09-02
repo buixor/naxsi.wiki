@@ -1,12 +1,13 @@
 ====== BasicRule ======
 BasicRule(s) are present at the location's configuration level. It is (most of the time) used to create whitelists. BasicRule syntax is :
  
- BasicRule wl:ID [mz:[$URL:target_url]|[match_zone]|[$ARGS_VAR:varname]|[$BODY_VARS:varname]|[$HEADERS_VAR:varname]|[NAME]]
+ BasicRule wl:ID [negative] [mz:[$URL:target_url]|[match_zone]|[$ARGS_VAR:varname]|[$BODY_VARS:varname]|[$HEADERS_VAR:varname]|[NAME]]
 
 '''wl:ID''' (WhiteList): Which rule ID(s) are whitelisted. Possible syntaxes :
 * wl:0 : Whitelist all rules
 * wl:42 : Whitelist rule #42
 * wl:42,41,43 : Whitelist rules 42, 41 and 43
+
 '''mz:''' (MatchZones): Specify the zones (see below) in which the exception is allowed
 Existing Zones are the following :
 {|border="1"
@@ -16,11 +17,17 @@ Existing Zones are the following :
 | $ARGS_VAR 
 | named GET argument 
 |-
+| $ARGS_VAR_X
+| regex matching the name of a GET argument
+|-
 | HEADERS 
 | HTTP Headers 
 |-
 | $HEADERS_VAR 
 | named HTTP header 
+|-
+| $HEADERS_VAR_X 
+| regex matching a named HTTP header 
 |-
 | BODY 
 | POST args 
@@ -28,14 +35,23 @@ Existing Zones are the following :
 | $BODY_VAR 
 | named POST argument 
 |-
+| $BODY_VAR_X
+| regex matching the name of a POST argument
+|-
 | URL 
 | The URL (before '?') 
+|-
+| $URL_X
+| regex matching the URL (before '?')
 |-
 | FILE_EXT 
 | Filename (in a multipart POST containing a file) 
 |-}
+
 A zone can be suffixed with "|NAME", meaning the rule matched in the name of the variable, but not its content.
+
 ====== Whitelist Examples ======
+
 Totally disable rule #1000 for this location.
 Matchzone is empty, so whitelist always match.
  
@@ -56,3 +72,19 @@ Disable rule #1000 in all GET arguments for url '/bar' :
 Disable rule #1000 in all GET argument NAMES (only name, not content) :
  
  BasicRule wl:1000 "mz:ARGS|NAME";
+
+====== Regex Whitelist Examples ======
+'''Available only in >= 0.52'''
+
+Disable rule #1000 in all GET arguments containing 'bla' :
+
+ BasicRule wl:1000 "mz:$ARGS_VAR_X:bla";
+
+Disable rule #1000 in GET argument named 'bla' :
+
+ BasicRule wl:1000 "mz:$ARGS_VAR_X:^bla";
+
+Disable rule #1000 in all GET arguments matching bla_<number> :
+
+ BasicRule wl:1000 "mz:$ARGS_VAR_X:^bla_[0-9]+$"
+
