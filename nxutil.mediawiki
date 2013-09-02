@@ -29,7 +29,7 @@ nx_util will import events from all files matching the /var/log/nginx/*error*log
 
 ''' -l FILES '''
 
-Process supplied nginx-naxsi log files. Space-separated list of files and regular expressions as well. If no file name is specified, stdin is used to read log lines (only suitable for small logs, as they are stored in memory).
+Process supplied nginx-naxsi log files. Space-separated list of files and regular expressions as well. If no file name is specified, stdin is used to read log lines (stdin is only suitable for small logs, as they are stored in memory).
 
 ''' -H DIR '''
 
