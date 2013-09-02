@@ -1,6 +1,8 @@
 Welcome to naxsi wiki !
 * [[Philosophy|Understand naxsi's philosophy & design (READ FIRST)]]
+
 '''Tutorials'''
+* [[installation|Installing Naxsi]]
 * [[BasicSetup|Basic Setup]]
 * [[Configuration|Generating & Applying Whitelists]]
 * [[Reporting|Generating reports]]
