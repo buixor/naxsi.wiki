@@ -9,17 +9,18 @@ Welcome to naxsi wiki !
 * [[NxUtil|Using nx_utils : whitelists & reports generation]]
 * [[dynamicmodifiers|Naxsi on steroids (lua/ngx/* scripting)]]
 * [[FAQ|FAQ]]
+
 '''Understanding Naxsi'''
 * [[Whitelists|Understand Naxsi Whitelists]]
 * [[RulesSyntax|Understanding naxsi's rules syntax]]
 * [[NaxsiLogs|Understanding Naxsi exceptions]]
 * [[DeniedUrl|DeniedUrl & post_action]]
-'''Install, packages, compatibility'''
-* [[Installation|Installing/Building nginx+naxsi]]
-* [[Compatibility|Compatibility (nx_util & naxsi)]]
+
+
 
 '''Extras'''
 * [[naxsivsobfuscated|Naxsi behavior Vs obfuscated / complex patterns]]
 * [[naxsivsappscan|Naxsi behavior web app scanner]]
+* [[Compatibility|Compatibility (nx_util & naxsi)]]
 * [[naxsibenchmarks|Naxsi benchmarks (performances)]]
 * [[3rdparty|Naxsi articles & papers, here and there]]
