@@ -1,6 +1,46 @@
-====== nx_util ======
-* '''Nx_util takes a lot of time to generate whitelists on some machines ?'''
-Please check you sqlite version and python versions.
-complete : find python and sqlite versions
+=== Naxsi blocks all requests but no IDs are written ===
 
-*'''How should I proceed for learning ?'''
+If you see lines like :
+ 2013/09/03 00:11:45 [error] 14913#0: *1 NAXSI_FMT: ip=127.0.0.1&server=localhost&uri=/&learning=1&vers=0.50&total_processed=1&total_blocked=1, client: 127.0.0.1, server: , request: "GET / HTTP/1.0", host: "localhost"
+
+It's usually because you forgot to include naxsi rules in http {} block.
+
+=== I compiled naxsi from source, I enabled NAXSI, but it doesn't seem to filter requests ? ===
+
+Did you put NAXSI directives first in your location configuration and ./configure ?
+You '''MUST''' put NAXSI's directives first your location configuration. Please as well check your configuration at both http {} and location {} level.
+
+=== How to limit learning mode to some specific IPs/Users/locations ? ===
+
+Naxsi supports [[DynamicModifiers]] to change behavior at runtime.
+You can as well rely on nginx's HttpAllowModule. (http://wiki.nginx.org/HttpAccessModule)
+
+You can as well setup different vhosts (with associated locations). And define some vhost to have learningmode, and some others without learningmode.
+
+=== How to test that naxsi is working ? ===
+
+Setup your RequestDenied as follow :
+ location /RequestDenied {
+  return 500;                                                                                                           
+ }
+
+Check that LearningMode is disabled and that naxsi_core.rules is included, and issue a request like :
+
+ http:/.../?a=<>
+
+You should get a 500 from NGINX, and get an entry in your nginx error log, in the form :
+
+ NAXSI_FMT: ....
+
+=== I downloaded / installed packages from X, but I don't have this feature / new learning tools ? ===
+
+Naxsi is a young and evolving project and distros cannot always keep up. Use the source luke (and it's documented [[installation|here]].
+
+=== How can I get statistics over a long time ===
+
+[[nxutil]] accepts multiple files and as well supports limited filters 
+
+=== Which version of naxsi is suitable for which nginx version ? ===
+
+All naxsi version should work on *ALL* nginx version, except very very old version (< 0.8.54).
+

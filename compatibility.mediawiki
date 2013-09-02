@@ -2,5 +2,5 @@
 
 '''Naxsi (core) dependencies ''' : Naxsi relies on libpcre (regex support), along with libssl (required for HTTPs by nginx)
 
-'''Naxsi platforms''' : Naxsi runs OOB on NetBSD / FreeBSD / OpenBSD / Debian / Ubuntu / CentOS
+'''Naxsi platforms''' : Naxsi runs on NetBSD / FreeBSD / OpenBSD / Debian / Ubuntu / CentOS
 
