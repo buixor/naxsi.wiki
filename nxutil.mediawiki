@@ -58,7 +58,7 @@ nx_util offers a very primitive language for filtering events that aims at lower
 Filters need to be supplied with -f argument, are quoted, and support various keywords : ip, date, server, uri, zone, var_name, id, content, country, as well as some simple operators : <nowiki>=, !=, <=, >=, =~
 </nowiki>
 
-Keywords such as <nowiki>or</nowiki> and <nowiki>and</nowiki> or supported within the filter.
+Keywords such as "or" and "and" are supported within the filter.
 
 ==== Supported keywords ====
 
