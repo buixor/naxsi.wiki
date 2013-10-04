@@ -101,7 +101,11 @@ uri corresponds to the requested uri.
 
 ''' -f 'uri =~ ^/.*foo$' ''' :
 
-Will select events whith an url starting with a '/' and ending with 'foo'.
+Will select events with an url starting with a '/' and ending with 'foo'.
+
+''' -f 'uri =~ ^/(?!(favicon\.ico)).*$' ''' :
+
+Will select events with all uri except starting with /favicon.ico
 
 ===== zone =====
 
