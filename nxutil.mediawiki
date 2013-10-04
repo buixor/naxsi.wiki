@@ -53,9 +53,12 @@ config-file specifies directories for sqlite databases and static files used to 
 
 === FILTERS ===
 
-nx_util offers a very primitive language for filtering events that aims at lower false-positive rate when doing learning (by restricting events on country, periods etc.). Provide focused reports whenever you whish to investigate a specific event.
+nx_util offers a very primitive language for filtering events that aims at lower false-positive rate when doing learning (by restricting events on country, dates etc.). Provide focused reports whenever you whish to investigate a specific event.
 
-Filters need to be supplied with -f argument, are quoted, and support various keywords : ip, date, server, uri, zone, var_name, id, content, country, as well as some simple operators : <nowiki>=, !=, <=, >=, =~</nowiki>
+Filters need to be supplied with -f argument, are quoted, and support various keywords : ip, date, server, uri, zone, var_name, id, content, country, as well as some simple operators : <nowiki>=, !=, <=, >=, =~
+</nowiki>
+
+Keywords such as <nowiki>or</nowiki> and <nowiki>and</nowiki> or supported within the filter.
 
 ==== Supported keywords ====
 
@@ -74,6 +77,11 @@ Only events from IPs starting by a '8' will be analyzed.
 ''' -f 'ip != 1.1.1.1'''' : 
 
 Events from 1.1.1.1 will not be analyzed.
+
+''' -f 'ip != 1.1.1.1 and ip != 1.2.3.4'''' : 
+
+Events from 1.1.1.1 and 1.2.3.4 will not be analyzed.
+
 ===== date =====
 
 '''date''' is a string representation of the date, in the format YYYY-MM-DD HH:MM:SS. Note that lastweek and lastmonth values can be used as shortcuts for now() - (60*60*24*7) and now() - (60*60*24*30). As well, date supports the > and < operators :
