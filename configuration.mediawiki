@@ -63,7 +63,7 @@ Those three rules can be even be written like this :
 If you enabled naxsi extensive log [[naxsilogs#naxsi_exlog]], you will have more detailed output, including sample data that triggered the exception :
  
  # total_count:18 (33.33%), peer_count:1 (100.0%) | parenthesis, probable sql/xss
- #exemple (from exlog) : 'csrftoken=...; __utma=96...; __utmb=969...; __utmc=96992031;
+ #example (from exlog) : 'csrftoken=...; __utma=96...; __utmb=969...; __utmc=96992031;
  __utmz=96992031.1369940344.3.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none)'
  BasicRule wl:1011 "mz:$HEADERS_VAR:cookie";
 
