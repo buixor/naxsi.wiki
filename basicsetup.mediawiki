@@ -28,7 +28,7 @@ This page assumes you already know how to properly configure nginx without naxsi
 Notice the /etc/nginx/naxsi_core.rules include. This is the only thing you need to add to your existing //http {}// section if you already have a configuration.
 naxsi_core.rules is provided in the project (naxsi_config/), and contains naxsi rules. As you might notice, these are not signatures, in the classic WAF sense, but simple "score rules", ie :
  MainRule "str:\"" "msg:double quote" "mz:BODY|URL|ARGS|$HEADERS_VAR:Cookie" "s:$SQL:8,$XSS:8" id:1001;
-You can see more about rules syntax at [[MainRule_Syntax]]
+You can see more about rules syntax at [[rulessyntax]]
 Now, let's have a look at my /etc/nginx/site-enabled/default :
  server {
  proxy_set_header Proxy-Connection "";
