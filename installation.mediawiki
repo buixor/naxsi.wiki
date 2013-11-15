@@ -9,7 +9,7 @@ Naxsi should be working with all Nginx versions superior to 0.8.X.
 To install it from source, we need to fetch both nginx and naxsi sources.
  
  wget http://nginx.org/download/nginx-x.x.xx.tar.gz
- wget http://naxsi.googlecode.com/files/naxsi-x.xx.tar.gz
+ wget https://github.com/nbs-system/naxsi/archive/xxx.tar.gz
  tar xvzf nginx-x.x.xx.tar.gz 
  tar xvzf naxsi-x.xx.tar.gz
  cd nginx-x.x.xx/
