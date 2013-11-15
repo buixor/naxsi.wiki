@@ -2,10 +2,10 @@
 
 NAXSI_FMT are the lines you can see in your error.log :
 
- 2013/05/30 20:09:43 [error] 8404#0:*3 NAXSI_FMT: ip=127.0.0.1&server=127.0.0.1&uri=/&learning=0&vers=0.50&total_processed=3&total_blocked=1&zone0=ARGS&id0=1302&var_name0=a, client: 127.0.0.1, server: , request: "GET /?a=< HTTP/1.0", host: "127.0.0.1"
+  2013/11/10 07:36:19 [error] 8278#0: *5932 NAXSI_FMT: ip=X.X.X.X&server=Y.Y.Y.Y&uri=/phpMyAdmin-2.8.2/scripts/setup.php&learning=0&vers=0.52&total_processed=472&total_blocked=204&block=0&cscore0=$UWA&score0=8&zone0=HEADERS&id0=42000227&var_name0=user-agent, client: X.X.X.X, server: blog.memze.ro, request: "GET /phpMyAdmin-2.8.2/scripts/setup.php HTTP/1.1", host: "X.X.X.X"
 
 
-Here, client 127.0.0.1 request to server 127.0.0.1 did trigger the rule 1302 in the var named 'a' of zone ARGS. "id 1302" seems obscure, but you can see the meaning in naxsi_core.rules, or when using [[nxutil]].
+Here, client X.X.X.X request to server Y.Y.Y.Y did trigger the rule 42000227 in the var named 'user-agent' of zone HEADERS. id X might seem obscure, but you can see the meaning in naxsi_core.rules, or when using [[nxutil]].
  
  MainRule "str:<" "msg:html open tag" "mz:ARGS|URL|BODY|$HEADERS_VAR:Cookie" "s:$XSS:8" id:1302;
 
@@ -63,6 +63,10 @@ Existing Zones are the following :
 | Filename (in a multipart POST containing a file) 
 |}
 A zone can be suffixed with "|NAME", meaning the rule matched in the name of the variable, not its content.
+
+As well, several scores can be present (>=0.53) :
+ cscoreX=[score_tag]
+ scoreX=[score_value]
 
 
 ====== NAXSI_EXLOG ======
