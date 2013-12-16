@@ -32,7 +32,7 @@ You can see more about rules syntax at [[rulessyntax]]
 Now, let's have a look at my /etc/nginx/site-enabled/default :
  server {
  proxy_set_header Proxy-Connection "";
- listen*:80;
+ listen *:80;
  access_log  /tmp/nginx_access.log;
  error_log  /tmp/nginx_error.log debug;
  location / {
