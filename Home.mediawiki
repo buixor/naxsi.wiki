@@ -22,5 +22,6 @@ Welcome to naxsi wiki !
 * [[naxsivsobfuscated|Naxsi behavior Vs obfuscated / complex patterns]]
 * [[naxsivsappscan|Naxsi behavior web app scanner]]
 * [[Compatibility|Compatibility (nx_util & naxsi)]]
+* [[A-fail2ban-profile-for-Naxsi|A fail2ban profile for Naxsi]]
 * [[naxsibenchmarks|Naxsi benchmarks (performances)]]
 * [[3rdparty|Naxsi articles & papers, here and there]]
