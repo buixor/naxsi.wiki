@@ -23,5 +23,6 @@ Welcome to naxsi wiki !
 * [[naxsivsappscan|Naxsi behavior web app scanner]]
 * [[Compatibility|Compatibility (nx_util & naxsi)]]
 * [[A-fail2ban-profile-for-Naxsi|A fail2ban profile for Naxsi]]
+* [[How-to-create-an-Apparmor-profile-for-Naxsi|How to create an AppArmor profile for Naxsi]]
 * [[naxsibenchmarks|Naxsi benchmarks (performances)]]
 * [[3rdparty|Naxsi articles & papers, here and there]]
