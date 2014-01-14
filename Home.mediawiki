@@ -26,3 +26,6 @@ Welcome to naxsi wiki !
 * [[How-to-create-an-Apparmor-profile-for-Naxsi|How to create an AppArmor profile for Naxsi]]
 * [[naxsibenchmarks|Naxsi benchmarks (performances)]]
 * [[3rdparty|Naxsi articles & papers, here and there]]
+
+'''Issues'''
+* [[Knownbugs|Naxsi known bugs and limitations]]
