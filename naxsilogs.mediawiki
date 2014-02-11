@@ -81,3 +81,17 @@ This feature is provided by [[DynamicModifiers]].
 
  2013/05/30 20:47:05 [debug] 10804#0:*1 NAXSI_EXLOG: ip=127.0.0.1&server=127.0.0.1&uri=/&id=1302&zone=ARGS&var_name=a&content=a<>bcd
  2013/05/30 20:47:05 [error] 10804#0:*1 NAXSI_FMT: ip=127.0.0.1&server=127.0.0.1&uri=/&learning=0&vers=0.50&total_processed=1&total_blocked=1&zone0=ARGS&id0=1302&var_name0=a, client: 127.0.0.1, server: , request: "GET /?a=a<>bcd HTTP/1.0", host: "127.0.0.1"
+
+====== Naxsi Internal IDs ======
+
+"User defined" rules are supposed to have IDs > 1000.
+IDs < 1000 are reserved for naxsi internal rules, which are usually related to protocol sanity and things that cannot be expressed through regular expressions or string matches.
+
+  * 1 - "weird request" : This a generic exception used for improperly formatted requests.
+  * 2 - "big request" : Request is too big and has been buffered to disk by nginx.
+  * 10 - "uncommon hex encoding" : Encoding suggests this might be an escape attempt.
+  * 11 - "uncommon content-type" : Content-type of BODY is unknown / cannot be parsed.
+  * 12 - "uncommon URL" : URL is malformed
+  * 13 - "uncommon post format" : malformed boundary or content-disposition
+  * 14 - "uncommon post boundary" : BODY boundary line is malformed, or boundary breaks RFC
+  * 15 - "empty body" : POST with empty BODY (>= 0.53-1 - was merged with id:11 before)
