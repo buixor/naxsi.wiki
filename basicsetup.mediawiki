@@ -2,47 +2,47 @@
 Let's take the first step to use : setting up learning mode for your website !
 This page assumes you already know how to properly configure nginx without naxsi and make it work.
 /etc/nginx/nginx.conf :
- user www-data;
- worker_processes  1;
+ user                www-data;
+ worker_processes    1;
  worker_rlimit_core  500M;
  working_directory   /tmp/; 
- error_log  /var/log/nginx/error.log;
- pid        /var/run/nginx.pid; 
+ error_log           /var/log/nginx/error.log;
+ pid                 /var/run/nginx.pid; 
  events {
-     worker_connections  1024;
+     worker_connections 1024;
      use epoll;
      # multi_accept on;
  }
  http {
-     include        /etc/nginx/naxsi_core.rules;
-     include       /etc/nginx/mime.types;
-     server_names_hash_bucket_size 128;
-     access_log  /var/log/nginx/access.log;
-     sendfile        on;
-     keepalive_timeout  65;
-     tcp_nodelay        on;
-     gzip  on;
-     gzip_disable "MSIE [1-6]\.(?!.*SV1)";
-     include /etc/nginx/sites-enabled/*;
+     include                        /etc/nginx/naxsi_core.rules;
+     include                        /etc/nginx/mime.types;
+     server_names_hash_bucket_size  128;
+     access_log                     /var/log/nginx/access.log;
+     sendfile                       on;
+     keepalive_timeout              65;
+     tcp_nodelay                    on;
+     gzip                           on;
+     gzip_disable                   "MSIE [1-6]\.(?!.*SV1)";
+     include                        /etc/nginx/sites-enabled/*;
  }
-Notice the /etc/nginx/naxsi_core.rules include. This is the only thing you need to add to your existing //http {}// section if you already have a configuration.
+Notice the /etc/nginx/naxsi_core.rules include. This is the only thing you need to add to your existing `http {}` section if you already have a configuration.
 naxsi_core.rules is provided in the project (naxsi_config/), and contains naxsi rules. As you might notice, these are not signatures, in the classic WAF sense, but simple "score rules", ie :
  MainRule "str:\"" "msg:double quote" "mz:BODY|URL|ARGS|$HEADERS_VAR:Cookie" "s:$SQL:8,$XSS:8" id:1001;
 You can see more about rules syntax at [[rulessyntax]]
 Now, let's have a look at my /etc/nginx/site-enabled/default :
  server {
- proxy_set_header Proxy-Connection "";
- listen *:80;
- access_log  /tmp/nginx_access.log;
- error_log  /tmp/nginx_error.log debug;
- location / {
-      include    /etc/nginx/mysite.rules;
-      proxy_pass http://x.x.x.x/;
-      proxy_set_header Host www.mysite.com;
-    }
- location /RequestDenied {
-     return 418;
-   }
+     proxy_set_header  Proxy-Connection "";
+     listen            *:80;
+     access_log        /tmp/nginx_access.log;
+     error_log         /tmp/nginx_error.log debug;   
+     location / {
+          include           /etc/nginx/mysite.rules;
+          proxy_pass        http://x.x.x.x/;
+          proxy_set_header  Host www.mysite.com;
+     }
+     location /RequestDenied {
+         return 418;
+     }
  }
 The naxsi's configuration itself is in the file /etc/nginx/mysite.rules :
  LearningMode; #Enables learning mode
