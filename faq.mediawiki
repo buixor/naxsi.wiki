@@ -44,3 +44,7 @@ Naxsi is a young and evolving project and distros cannot always keep up. Use the
 
 All naxsi version should work on *ALL* nginx version, except very very old version (< 0.8.54).
 
+=== Why do you keep radically changing learning tools ? ===
+
+Because it's a not-that-easy problem, and we didn't found a satisfying solution yet ;)
+
