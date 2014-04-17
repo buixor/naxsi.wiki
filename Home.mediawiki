@@ -4,9 +4,6 @@ Welcome to naxsi wiki !
 '''Tutorials'''
 * [[installation|Installing Naxsi]]
 * [[BasicSetup|Basic Setup]]
-* [[Configuration|Generating & Applying Whitelists]]
-* [[Reporting|Generating reports]]
-* [[NxUtil|Using nx_utils : whitelists & reports generation]]
 * [[dynamicmodifiers|Naxsi on steroids (lua/ngx/* scripting)]]
 * [[FAQ|FAQ]]
 
@@ -17,6 +14,13 @@ Welcome to naxsi wiki !
 * [[DeniedUrl|DeniedUrl & post_action]]
 
 
+'''Extra tools : nx_util (deprecated)'''
+* [[Configuration|Generating & Applying Whitelists]]
+* [[Reporting|Generating reports]]
+* [[NxUtil|Using nx_utils : whitelists & reports generation]]
+
+'''Extra tools : nxapi (new)'''
+* [[NxAPIMain|Introduction to nxapi]]
 
 '''Extras'''
 * [[naxsivsobfuscated|Naxsi behavior Vs obfuscated / complex patterns]]
