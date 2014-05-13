@@ -94,4 +94,5 @@ IDs < 1000 are reserved for naxsi internal rules, which are usually related to p
   * 12 - "uncommon URL" : URL is malformed
   * 13 - "uncommon post format" : malformed boundary or content-disposition
   * 14 - "uncommon post boundary" : BODY boundary line is malformed, or boundary breaks RFC
-  * 15 - "empty body" : POST with empty BODY (>= 0.53-1 - was merged with id:11 before)
+  * 15 - "invalid JSON" : Malformed JSON (only when content-type==application/json)
+  * 16 - "empty body" : POST with empty BODY (>= 0.53-1 - was merged with id:11 before)
