@@ -77,6 +77,10 @@ Disable rule #1000 in all GET argument NAMES (only name, not content) :
 ====== Regex Whitelist Examples ======
 '''Available only in >= 0.52'''
 
+- [Regex-Testing via regexpal.com](http://regexpal.com/)
+
+
+
 Disable rule #1000 in all GET arguments containing 'bla' :
 
  BasicRule wl:1000 "mz:$ARGS_VAR_X:bla";
