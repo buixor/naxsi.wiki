@@ -36,7 +36,7 @@ Now, let's have a look at my /etc/nginx/site-enabled/default :
      access_log        /tmp/nginx_access.log;
      error_log         /tmp/nginx_error.log debug;   
      location / {
-          include           /etc/nginx/mysite.rules;
+          include           /etc/nginx/naxsi.rules;
           proxy_pass        http://x.x.x.x/;
           proxy_set_header  Host www.mysite.com;
      }
@@ -44,7 +44,7 @@ Now, let's have a look at my /etc/nginx/site-enabled/default :
          return 418;
      }
  }
-The naxsi's configuration itself is in the file /etc/nginx/mysite.rules :
+The naxsi's configuration itself is in the file /etc/nginx/naxsi.rules :
  LearningMode; #Enables learning mode
  SecRulesEnabled;
  #SecRulesDisabled;
