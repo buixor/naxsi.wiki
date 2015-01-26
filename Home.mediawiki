@@ -17,7 +17,7 @@ Welcome to naxsi wiki !
 
 
 '''Extra tools : nxapi (new)'''
-* [[link:https://github.com/nbs-system/naxsi/tree/master/nxapi|Introduction to nxapi]]
+* link:https://github.com/nbs-system/naxsi/tree/master/nxapi[Introduction to nxapi]
 
 '''Extras'''
 * [[naxsivsobfuscated|Naxsi behavior Vs obfuscated / complex patterns]]
