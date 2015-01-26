@@ -14,13 +14,10 @@ Welcome to naxsi wiki !
 * [[DeniedUrl|DeniedUrl & post_action]]
 
 
-'''Extra tools : nx_util (deprecated)'''
-* [[Configuration|Generating & Applying Whitelists]]
-* [[Reporting|Generating reports]]
-* [[NxUtil|Using nx_utils : whitelists & reports generation]]
+
 
 '''Extra tools : nxapi (new)'''
-* [[NxAPIMain|Introduction to nxapi]]
+* [[https://github.com/nbs-system/naxsi/tree/master/nxapi|Introduction to nxapi]]
 
 '''Extras'''
 * [[naxsivsobfuscated|Naxsi behavior Vs obfuscated / complex patterns]]
@@ -29,7 +26,11 @@ Welcome to naxsi wiki !
 * [[A-fail2ban-profile-for-Naxsi|A fail2ban profile for Naxsi]]
 * [[How-to-create-an-Apparmor-profile-for-Naxsi|How to create an AppArmor profile for Naxsi]]
 * [[naxsibenchmarks|Naxsi benchmarks (performances)]]
-* [[3rdparty|Naxsi articles & papers, here and there]]
 
 '''Issues'''
 * [[Knownbugs|Naxsi known bugs and limitations]]
+
+'''Extra tools : nx_util (deprecated)'''
+* [[Configuration|Generating & Applying Whitelists]]
+* [[Reporting|Generating reports]]
+* [[NxUtil|Using nx_utils : whitelists & reports generation]]
