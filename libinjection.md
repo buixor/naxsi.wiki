@@ -1,6 +1,6 @@
-Libinjection is being integrated into naxsi :
+Libinjection is being integrated into naxsi, starting at 0.54rc0
 
-  * https://github.com/nbs-system/naxsi/tree/naxsi-libinjection
+  * https://github.com/nbs-system/naxsi/releases/tag/0.54rc0
 
 We are looking for people to test it and provide feedback on it.
 
