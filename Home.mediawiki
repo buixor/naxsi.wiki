@@ -12,6 +12,7 @@ Welcome to naxsi wiki !
 * [[RulesSyntax|Understanding naxsi's rules syntax]]
 * [[NaxsiLogs|Understanding Naxsi exceptions]]
 * [[DeniedUrl|DeniedUrl & post_action]]
+* [[Libinjection|Libinjection integration]]
 
 
 
