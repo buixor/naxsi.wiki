@@ -1,4 +1,4 @@
-'''nx_util is deprecated and no longer supported. Please use nxapi instead ! (https://github.com/nbs-system/naxsi/wiki/nxutil)'''
+'''nx_util is deprecated and no longer supported. Please use nxapi instead ! (https://github.com/nbs-system/naxsi/tree/master/nxapi)'''
 
 nx_util processes nginx-naxsi log files to generate white-lists or html reports.
 
