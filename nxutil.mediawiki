@@ -1,3 +1,5 @@
+'''nx_util is deprecated and no longer supported. Please use nxapi instead ! (https://github.com/nbs-system/naxsi/wiki/nxutil)'''
+
 nx_util processes nginx-naxsi log files to generate white-lists or html reports.
 
 It stores NAXSI_FMT/NAXSI_EXLOG events to a sqlite database, and uses it to generate both whitelists and reports. The user can supply filters to reduce false positives or reduce the scope of the html reports.
