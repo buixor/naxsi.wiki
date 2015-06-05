@@ -1,28 +1,47 @@
 You can install nginx+naxsi either from packages (available from official repositories on debian, freebsd, netbsd) or directly from source.
 As Nginx does not yet support runtime module loading, lot of people will choose compiling from source to avoid package maintainers delay.
 
-# Installation from packages
+## Installation From Packages
 
 Packages are available for NetBSD, FreeBSD and Debian.
 
-# Installation from source
+## Installation From Source
 
 Naxsi should be working with all Nginx versions superior to 0.8.X.
 To install it from source, we need to fetch both nginx and naxsi sources.
 
+#### Import Source Signing Keys
+Import Nginx ([7BD9BF62](http://nginx.org/en/pgp_keys.html)) and NAXSI ([2685AED4](https://pgp.mit.edu/pks/lookup?op=get&search=0x251A28DE2685AED4)) source signing keys.
+```shell
+gpg --keyserver pgp.mit.edu --recv-keys 2685AED4 7BD9BF62
 ```
+You can continue to the next step once both keys are imported.
+#### Download Sources
+Note: replace `TAG_NAME` with the [tagged release](https://github.com/nbs-system/naxsi/tags) you want.
+```shell
 wget http://nginx.org/download/nginx-x.x.xx.tar.gz
-wget https://github.com/nbs-system/naxsi/archive/xxx.tar.gz
-tar xvzf nginx-x.x.xx.tar.gz 
-tar xvzf naxsi-x.xx.tar.gz
-cd nginx-x.x.xx/
+wget http://nginx.org/download/nginx-x.x.xx.tar.gz.asc
+wget https://github.com/nbs-system/naxsi/archive/TAG_NAME.tar.gz
+wget https://github.com/nbs-system/naxsi/releases/download/TAG_NAME/TAG_NAME.tar.gz.asc
 ```
+#### Verify Sources
+```shell
+gpg --verify nginx-*.tar.gz.asc nginx-*.tar.gz
+gpg --verify TAG_NAME.tar.gz.asc TAG_NAME.tar.gz
+```
+Both source verifications should present you a message that says:
+> gpg: Good signature from ...
 
-You can now verify naxsi code source (thanks @quantumpacket for suggestion). Tags are signed with the following key : [0x251A28DE2685AED4]( https://pgp.mit.edu/pks/lookup?op=get&search=0x251A28DE2685AED4 ).
-
+#### Unpack Sources
+If both sources verify, then it is safe to unpack and proceed to compilation.
+```shell
+tar -xvzf nginx-*.tar.gz
+tar -xvzf TAG_NAME.tar.gz
+```
+#### Compiling
 Install libpcre (and libssl if you want https, along with zlib for gzip support) libs with your favorite package manager, naxsi relies on it for regex.
- 
 ```
+cd nginx-*
 ./configure --add-module=../naxsi-x.xx/naxsi_src/ [add/remove your favorite/usual options]
 make
 make install
