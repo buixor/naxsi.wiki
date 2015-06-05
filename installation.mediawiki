@@ -14,7 +14,7 @@ To install it from source, we need to fetch both nginx and naxsi sources.
  tar xvzf naxsi-x.xx.tar.gz
  cd nginx-x.x.xx/
 
-You can now verify naxsi code source (thanks @quantumpacket for suggestion). Tags are signed with the following key : http://pgp.mit.edu/pks/lookup?op=get&search=0x251A28DE2685AED4 (2685AED4)
+You can now verify naxsi code source (thanks @quantumpacket for suggestion). Tags are signed with the following key : [0x251A28DE2685AED4](https://pgp.mit.edu/pks/lookup?op=get&search=0x251A28DE2685AED4).
 
 
 [install libpcre (and libssl if you want https, along with zlib for gzip support) libs with your favorite package manager, naxsi relies on it for regex]
