@@ -3,7 +3,8 @@ As Nginx does not yet support runtime module loading, lot of people will choose 
 
 ## Installation From Packages
 
-Packages are available for NetBSD, FreeBSD and Debian.
+Packages are available for NetBSD, FreeBSD and Debian, from distribution's repositories.
+Naxsi project does not create/publish such packages.
 
 ## Installation From Source
 
@@ -16,6 +17,7 @@ Import Nginx ([7BD9BF62](http://nginx.org/en/pgp_keys.html)) and NAXSI ([2685AED
 gpg --keyserver pgp.mit.edu --recv-keys 2685AED4 7BD9BF62
 ```
 You can continue to the next step once both keys are imported.
+
 #### Download Sources
 Note: replace `TAG_NAME` with the [tagged release](https://github.com/nbs-system/naxsi/tags) you want.
 ```shell
@@ -31,6 +33,8 @@ gpg --verify TAG_NAME.tar.gz.asc TAG_NAME.tar.gz
 ```
 Both source verifications should present you a message that says:
 > gpg: Good signature from ...
+
+_note_ : Signed releases only appear starting in 0.54rc3.
 
 #### Unpack Sources
 If both sources verify, then it is safe to unpack and proceed to compilation.
