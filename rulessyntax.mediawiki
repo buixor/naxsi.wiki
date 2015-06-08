@@ -10,7 +10,7 @@ All strings must be lowercase, naxsi's matches are case insensitive.
 
 == Human readable message (msg:...) ==
 
-'''msg''' is a string describing the pattern, and is used when doing whitelists. [[nxutil]] alse use it to help comprehension of matches.
+'''msg''' is a string describing the pattern, and is used when doing whitelists. LearningTools use it to help comprehension of matches.
 
 == Score section (s:...) ==
 
