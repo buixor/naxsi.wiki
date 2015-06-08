@@ -27,11 +27,7 @@ Welcome to naxsi wiki !
 * [[A-fail2ban-profile-for-Naxsi|A fail2ban profile for Naxsi]]
 * [[How-to-create-an-Apparmor-profile-for-Naxsi|How to create an AppArmor profile for Naxsi]]
 * [[naxsibenchmarks|Naxsi benchmarks (performances)]]
+* [[testing-and-stuff|Unit tests, code coverage ...]]
 
 '''Issues'''
 * [[Knownbugs|Naxsi known bugs and limitations]]
-
-'''Extra tools : nx_util (deprecated)'''
-* [[Configuration|Generating & Applying Whitelists]]
-* [[Reporting|Generating reports]]
-* [[NxUtil|Using nx_utils : whitelists & reports generation]]
