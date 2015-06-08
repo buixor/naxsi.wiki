@@ -15,8 +15,6 @@ Welcome to naxsi wiki !
 * [[Libinjection|Libinjection integration]]
 
 
-
-
 '''Learning tools : nxapi'''
 * link:https://github.com/nbs-system/naxsi/tree/master/nxapi
 
@@ -26,7 +24,6 @@ Welcome to naxsi wiki !
 * [[Compatibility|Compatibility]]
 * [[A-fail2ban-profile-for-Naxsi|A fail2ban profile for Naxsi]]
 * [[How-to-create-an-Apparmor-profile-for-Naxsi|How to create an AppArmor profile for Naxsi]]
-* [[naxsibenchmarks|Naxsi benchmarks (performances)]]
 * [[testing-and-stuff|Unit tests, code coverage ...]]
 
 '''Issues'''
