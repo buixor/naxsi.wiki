@@ -34,15 +34,11 @@ You should get a 500 from NGINX, and get an entry in your nginx error log, in th
 
 === I downloaded / installed packages from X, but I don't have this feature / new learning tools ? ===
 
-Naxsi is a young and evolving project and distros cannot always keep up. Use the source luke (and it's documented [[installation|here]].
-
-=== How can I get statistics over a long time ===
-
-[[nxutil]] accepts multiple files and as well supports limited filters 
+Naxsi is a young and evolving project and distros cannot always keep up. Use the source luke (and it's documented [[installation|here]]).
 
 === Which version of naxsi is suitable for which nginx version ? ===
 
-All naxsi version should work on *ALL* nginx version, except very very old version (< 0.8.54).
+All naxsi version should work on *ALL* nginx version, except very old version (< 0.8.54).
 
 === Why do you keep radically changing learning tools ? ===
 
