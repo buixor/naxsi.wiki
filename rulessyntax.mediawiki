@@ -26,6 +26,10 @@ $HEADERS_VAR:Cookie means that the pattern will be as well applied to the HTTP h
 
 See [[whitelists|Whitelists generation]], as same "mz:" usage applies. ie. "mz:$URL:/foo|$ARGS_VAR:arg42" will create a rule that will only be looked against GET argument "arg42" of request to URL "/foo".
 
+You can as well use the _X equivalents, that allows you to create matchzone matching regular expressions, for example : "mz:$URL_X:^/foobar[0-9]+$" to match URLs such as foobar1, foobar000 etc. However, because of a known limitation, you can't use | character in your _X regular expressions, because it is used as a field separator by naxsi rule parsing.
+
+
+
 == ID (id:...) ==
 
 '''id''' is the ID of the rule, that will be used in NAXSI_FMT or to whitelist it.
