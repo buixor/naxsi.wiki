@@ -74,7 +74,7 @@ Disable rule #1000 in all GET argument NAMES (only name, not content) :
  BasicRule wl:1000 "mz:ARGS|NAME";
 
 
-====== Notes =======
+====== Notes ======
 
 A zone can be suffixed with "|NAME", meaning the rule matched in the name of the variable, but not its content.
 
