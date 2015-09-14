@@ -49,7 +49,7 @@ Existing Zones are the following :
 | Filename (in a multipart POST containing a file) 
 |-}
 
-
+\\
 
 A zone can be suffixed with "|NAME", meaning the rule matched in the name of the variable, but not its content.
 
