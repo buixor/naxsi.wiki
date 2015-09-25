@@ -50,6 +50,8 @@ Existing Zones are the following :
 |-}
 
 
+
+
 ====== Whitelist Examples ======
 
 Totally disable rule #1000 for this location.
@@ -76,9 +78,11 @@ Disable rule #1000 in all GET argument NAMES (only name, not content) :
 
 ====== Notes ======
 
-A zone can be suffixed with "|NAME", meaning the rule matched in the name of the variable, but not its content.
+ * A zone can be suffixed with "|NAME", meaning the rule matched in the name of the variable, but not its content.
 
-A whitelist can't mix _X elements with _VAR or $URL items. ie:
+ * Both matchzone content and patterns (rx: / str:) must be in lower-case, as naxsi is case insensitive 
+
+ * A whitelist can't mix _X elements with _VAR or $URL items. ie:
 ```
 $URL_X:/foo|$ARGS_VAR:bar : WRONG
 $URL_X:/foo|$ARGS_VAR_X:bar : GOOD
