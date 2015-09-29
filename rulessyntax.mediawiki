@@ -44,4 +44,4 @@ Score is applied when the rule doesn't match :
  MainRule negative "rx:multipart/form-data|application/x-www-form-urlencoded" "msg:Content is neither mulipart/x-www-form.." "mz:$HEADERS_VAR:Content-type" "s:$EVADE:4" id:1402;
 
 
-naxsi_core.rules contains examples of rules. See as well mex's [[https://bitbucket.org/lazy_dogtown/doxi-rules|Doxi rules]] for more rules examples (doxi is third party rules that will focus on emerging threats).
+naxsi_core.rules contains examples of rules. See as well mex's [[Doxi rules | https://bitbucket.org/lazy_dogtown/doxi-rules]] for more rules examples (doxi is third party rules that will focus on emerging threats).  
