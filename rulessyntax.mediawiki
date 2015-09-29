@@ -1,5 +1,5 @@
 
-== Match Pattern (mz:...) ==
+== Match Pattern (str:... rx:...) ==
 
 '''Match pattern''' can be a regular expression or a string match :
 * "rx:foo|bar" : will match foo or bar
