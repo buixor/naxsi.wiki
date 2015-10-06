@@ -42,6 +42,9 @@ Existing Zones are the following :
 | URL 
 | The URL (before '?') 
 |-
+| $URL 
+| The specified URL 
+|-
 | $URL_X
 | regex matching the URL (before '?')
 |-
