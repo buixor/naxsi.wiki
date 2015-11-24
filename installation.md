@@ -14,7 +14,7 @@ To install it from source, we need to fetch both nginx and naxsi sources.
 #### Import Source Signing Keys
 Import Nginx ([7BD9BF62](http://nginx.org/en/pgp_keys.html)) ([A1C052F8](http://nginx.org/en/pgp_keys.html)) and NAXSI ([2685AED4](https://pgp.mit.edu/pks/lookup?op=get&search=0x251A28DE2685AED4)) source signing keys.
 ```shell
-gpg --keyserver pgp.mit.edu --recv-keys 2685AED4 7BD9BF62
+gpg --keyserver pgp.mit.edu --recv-keys 2685AED4 7BD9BF62 A1C052F8
 ```
 You can continue to the next step once both keys are imported.
 
