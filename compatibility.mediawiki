@@ -1,4 +1,4 @@
-'''Nginx/Naxsi compatibility''' : Naxsi is compatible with any nginx version.
+'''Nginx/Naxsi compatibility''' : Naxsi is compatible with any nginx version. Currently doesn't work with new HTTPv2 protocol(appeared in recent nginx versions): [[ issue #227 | https://github.com/nbs-system/naxsi/issues/227 ]]
 
 '''Naxsi (core) dependencies ''' : Naxsi relies on libpcre (regex support), along with libssl (required for HTTPs by nginx)
 
