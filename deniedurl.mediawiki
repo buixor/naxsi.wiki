@@ -10,8 +10,9 @@ If $naxsi_flag_post_action is set to "1", naxsi will perform post_action (while 
 
 
 The headers that are forwarded to the location denied page are :
+```
 ./naxsi_runtime.c:  #define NAXSI_HEADER_ORIG_URL "x-orig_url"
 ./naxsi_runtime.c:  #define NAXSI_HEADER_ORIG_ARGS "x-orig_args"
 ./naxsi_runtime.c:  #define NAXSI_HEADER_NAXSI_SIG "x-naxsi_sig"
-
+```
 
