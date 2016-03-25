@@ -31,7 +31,7 @@ Existing Zones are the following :
 | regex matching a named HTTP header 
 |-
 | BODY 
-| POST args 
+| POST args (and RAW_BODY)
 |-
 | $BODY_VAR 
 | named POST argument 
@@ -90,6 +90,8 @@ Disable rule #1000 in all GET argument NAMES (only name, not content) :
 $URL_X:/foo|$ARGS_VAR:bar : WRONG
 $URL_X:^/foo$|$ARGS_VAR_X:^bar$ : GOOD
 ```
+
+ * RAW_BODY whitelists are written just as any BODY whitelist, see [[rulessyntax]]
 
 ====== Regex Whitelist Examples ======
 '''Available only in >= 0.52'''

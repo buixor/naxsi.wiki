@@ -26,8 +26,29 @@ $HEADERS_VAR:Cookie means that the pattern will be as well applied to the HTTP h
 
 See [[whitelists|Whitelists generation]], as same "mz:" usage applies. ie. "mz:$URL:/foo|$ARGS_VAR:arg42" will create a rule that will only be looked against GET argument "arg42" of request to URL "/foo".
 
-You can as well use the _X equivalents, that allows you to create matchzone matching regular expressions, for example : "mz:$URL_X:^/foobar[0-9]+$" to match URLs such as foobar1, foobar000 etc. However, because of a known limitation, you can't use | character in your _X regular expressions, because it is used as a field separator by naxsi rule parsing.
+You can as well use the _X (>= 0.52) equivalents, that allows you to create matchzone matching regular expressions, for example : "mz:$URL_X:^/foobar[0-9]+$" to match URLs such as foobar1, foobar000 etc. However, because of a known limitation, you can't use | character in your _X regular expressions, because it is used as a field separator by naxsi rule parsing.
 
+
+(version >= 0.55)
+
+As well, for unknown content-types, you can use the "RAW_BODY" match-zone. "RAW_BODY" rules looks like that:
+
+```
+MainRule id:4241 s:DROP str:RANDOMTHINGS mz:RAW_BODY;
+```
+
+Rules in the RAW_BODY zone will only applied when :
+ - Content-type is unknown (which means naxsi doesn't know how to properly parse the request)
+ - id 11 (which is the internal blocking rule for 'unknown content-type') is whitelisted.
+
+Then, the full body (url decoded and with null-bytes replaced by '0') is passed to this set of rules.
+The full body is matched again the regexes or string matches.
+
+Whitelists for RAW_BODY rules are actually written just like normal body rules, such as:
+
+```
+BasicRule wl:4241 "mz:$URL:/rata|BODY";
+```
 
 
 == ID (id:...) ==
