@@ -1,4 +1,4 @@
-# Match Pattern (str:... rx:...)
+## Match Pattern (str:... rx:...)
 
 **Match pattern** can be a regular expression or a string match:
 
@@ -9,16 +9,16 @@ Using plain string match when possible is recommended, as it's faster.
 All strings *must* be lowercase, since naxsi's matches are case insensitive.
 
 
-# Human readable message (msg:...)
+## Human readable message (msg:...)
 
 **msg** is a string describing the pattern, and is used when doing whitelists.
 
 
-# Score section (s:...)
+## Score section (s:...)
 
 **s** is the score section. You can create "named" counters: `s:$FOOBAR:4` will increase counter `$FOOBAR` value by 4. One rule can increase several scores: `s:$FOO:4,$BAR:8` will increase both `$FOO` by `4` and `$BAR` by `8`.
 
-# Match Zone (mz:...)
+## Match Zone (mz:...)
 
 **mz** is the match zone, defining which part of the request will be inspected by the rule (or the whitelist, it works in the same way).
 
@@ -26,7 +26,7 @@ All strings *must* be lowercase, since naxsi's matches are case insensitive.
 
 `$HEADERS_VAR:Cookie` means that the pattern will be as well applied to the HTTP header named `Cookie`. Filenames of file uploads can be check as well with the `FILE_EXT` zone. 
 
-See [[whitelists|Whitelists generation]], as same `mz:` usage applies. ie. `mz:$URL:/foo|$ARGS_VAR:arg42` will create a rule that will only be looked against GET argument `arg42` of request to URL `/foo`.
+See [Whitelists generation]( whitelists ), as same `mz:` usage applies. ie. `mz:$URL:/foo|$ARGS_VAR:arg42` will create a rule that will only be looked against GET argument `arg42` of request to URL `/foo`.
 
 You can as well use the `_X` (>= 0.52) equivalents, that allows you to create matchzone matching regular expressions, for example: `mz:$URL_X:^/foobar[0-9]+$` to match URLs such as `foobar1`, `foobar000`, etc. However, because of a known limitation, you can't use `|` character in your `_X` regular expressions, because it is used as a field separator by naxsi rule parsing.
 
@@ -50,13 +50,13 @@ BasicRule wl:4241 "mz:$URL:/rata|BODY";
 ```
 
 
-# ID (id:...)
+## ID (id:...)
 
 **id** is the ID of the rule, that will be used in `NAXSI_FMT` or to whitelist it.
 
 IDs inferior to `1000` are reserved for naxsi internal rules (protocol mismatch etc.)
 
-# Negative Keyword (negative)
+## Negative Keyword (negative)
 
 **negative** is a keyword that can be used to make a negative rule.
 Score is applied when the rule doesn't match :
@@ -64,6 +64,5 @@ Score is applied when the rule doesn't match :
 ```
 MainRule negative "rx:multipart/form-data|application/x-www-form-urlencoded" "msg:Content is neither mulipart/x-www-form.." "mz:$HEADERS_VAR:Content-type" "s:$EVADE:4" id:1402;
 ```
-
 
 naxsi_core.rules contains examples of rules. See as well mex's [[Doxi rules | https://bitbucket.org/lazy_dogtown/doxi-rules]] for more rules examples (doxi is third party rules that will focus on emerging threats).  
