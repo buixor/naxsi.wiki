@@ -21,6 +21,8 @@ MainRule "msg:this is a message" "str:searchstring"  "mz:URL|BODY" "s:$XSS:8" id
 ## Designator
 Either `MainRule` or `BasicRule`.
 
+BasicRule and MainRule can be used either for rules or whitelist.
+The difference is the scope : BasicRule is valid in location {} context, while MainRule is valid at http {} context.
 
 ## Match Pattern (str:... rx:...)
 
