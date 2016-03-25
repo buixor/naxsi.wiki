@@ -1,4 +1,4 @@
-== Match Pattern (str:... rx:...) ==
+# Match Pattern (str:... rx:...)
 
 **Match pattern** can be a regular expression or a string match:
 
@@ -9,16 +9,16 @@ Using plain string match when possible is recommended, as it's faster.
 All strings *must* be lowercase, since naxsi's matches are case insensitive.
 
 
-== Human readable message (msg:...) ==
+# Human readable message (msg:...)
 
 **msg** is a string describing the pattern, and is used when doing whitelists.
 
 
-== Score section (s:...) ==
+# Score section (s:...)
 
 **s** is the score section. You can create "named" counters: `s:$FOOBAR:4` will increase counter `$FOOBAR` value by 4. One rule can increase several scores: `s:$FOO:4,$BAR:8` will increase both `$FOO` by `4` and `$BAR` by `8`.
 
-== Match Zone (mz:...) ==
+# Match Zone (mz:...)
 
 **mz** is the match zone, defining which part of the request will be inspected by the rule (or the whitelist, it works in the same way).
 
@@ -50,13 +50,13 @@ BasicRule wl:4241 "mz:$URL:/rata|BODY";
 ```
 
 
-== ID (id:...) ==
+# ID (id:...)
 
 **id** is the ID of the rule, that will be used in `NAXSI_FMT` or to whitelist it.
 
 IDs inferior to `1000` are reserved for naxsi internal rules (protocol mismatch etc.)
 
-== Negative Keyword (negative) ==
+# Negative Keyword (negative)
 
 **negative** is a keyword that can be used to make a negative rule.
 Score is applied when the rule doesn't match :
