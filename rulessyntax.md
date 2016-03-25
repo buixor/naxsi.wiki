@@ -1,17 +1,41 @@
+Naxsi is using a simple key-value system for its rules. For example `MainRule "msg:this is a message" "str:searchstring"  "mz:URL|BODY|ARGS" "s:$XSS:8" id:12345678990;` is a *main* rule with the *id* 12345678990, that search the string `searchstring` in the *url*, the *body* and the *arguments* of the request, and upon match, it will increase the `XSS` score by 8.
+
+Everything must be quoted with double quotes, except the id part.
+
+```
+
+MainRule "msg:this is a message" "str:searchstring"  "mz:URL|BODY" "s:$XSS:8" id:12345;
+ |          |                      |                   |                 |     +-> UNIQUE ID     
+ |          |                      |                   |                 |
+ |          |                      |                   |                 +-> SCORE
+ |          |                      |                   |
+ |          |                      |                   +-> MZ
+ |          |                      |
+ |          |                      +-> SearchString/RegEx
+ |          |
+ |          +-> MESSAGE
+ |
+ +-> RuleDesignator
+```
+
+## Designator
+Either `MainRule` or `BasicRule`.
+
+
 ## Match Pattern (str:... rx:...)
 
 **Match pattern** can be a regular expression or a string match:
 
-* "rx:foo|bar" : will match `foo` or `bar`
-* "str:foo|bar" : will match `foo|bar`
+* `rx:foo|bar` : will match `foo` or `bar`
+* `str:foo|bar` : will match `foo|bar`
 
-Using plain string match when possible is recommended, as it's faster.
+Using plain string match when possible is recommended, as it's way faster.
 All strings *must* be lowercase, since naxsi's matches are case insensitive.
 
 
 ## Human readable message (msg:...)
 
-**msg** is a string describing the pattern, and is used when doing whitelists.
+**msg** is a string describing the pattern. This is mostly used for analyzing and to have some human-understandable text.
 
 
 ## Score section (s:...)
@@ -49,6 +73,19 @@ Whitelists for `RAW_BODY` rules are actually written just like normal body rules
 BasicRule wl:4241 "mz:$URL:/rata|BODY";
 ```
 
+### Valid *mz*
+
+- **URL** Full URI (server-path of a request)
+- **ARGS** Request-Arguments (all the things behind the `?` character in a GET-Request)
+- **BODY** Request-Data from a POST-Request
+- **HEADERS**
+- **$HEADERS_VAR:[value]**  any HTTP-HEADERS-var that is available, eg
+    - **$HEADERS_VAR:User-Agent**
+    - **$HEADERS_VAR:Cookie**
+    - **$HEADERS_VAR:Content-Type**
+    - **$HEADERS_VAR:Connection**
+    - **$HEADERS_VAR:Accept-Encoding**
+- **FILE_EXT** Filename (in a multipart POST containing a file)
 
 ## ID (id:...)
 
@@ -63,6 +100,23 @@ Score is applied when the rule doesn't match :
 
 ```
 MainRule negative "rx:multipart/form-data|application/x-www-form-urlencoded" "msg:Content is neither mulipart/x-www-form.." "mz:$HEADERS_VAR:Content-type" "s:$EVADE:4" id:1402;
+```
+
+# Examples
+
+This will look for the string `Submit=Run` on the url `/script`, with the *POST* variable `Submit` present:
+```
+MainRule "msg:detection Submit=Run in POST" "str:Submit=Run" "mz:$URL:/script|$BODY_VAR:Submit" "s:$ATTACK" id: 1230001;
+```
+
+This will look for accesses on the `/hidden.html` url:
+```
+MainRule "msg:detection URL-Access" "str:/hidden.html" "mz:URL" "s:$ATTACK" id:1230002;
+```
+
+This will detect the string `jjoplmh` in the `cms` *GET* variable:
+```
+MainRule "str:jjoplmh" "msg:Possible Wordpress-Plugin-Backdoor detected" "mz:ARGS|$ARGS_VAR:cms" "s:$UWA:8" id:42000347;
 ```
 
 naxsi_core.rules contains examples of rules. See as well mex's [[Doxi rules | https://bitbucket.org/lazy_dogtown/doxi-rules]] for more rules examples (doxi is third party rules that will focus on emerging threats).  
