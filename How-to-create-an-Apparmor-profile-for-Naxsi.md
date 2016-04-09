@@ -45,11 +45,11 @@ Then answer the few questions:
     Profiling: /usr/local/sbin/nginx
 
     [(S)can system log for SubDomain events] / (F)inish
-
+```
 
 Now stop, start, reload, restart Nginx in order to generate apparmor logs. Then press 'S'
 
-
+```
     Reading log entries from /var/log/messages.
     Updating AppArmor profiles in /etc/apparmor.d.
     Complain-mode changes:
@@ -62,6 +62,7 @@ Now stop, start, reload, restart Nginx in order to generate apparmor logs. Then 
      [1 - /etc/nginx/mime.types]
 
      [(A)llow] / (D)eny / (G)lob / Glob w/(E)xt / (N)ew / Abo(r)t / (F)inish / (O)pts
+```
 
 Now we are starting to profile the program and it is then really up to you to decide which file need to be accessed, with which access rights, by Nginx.
 
@@ -69,6 +70,7 @@ Once done with answering those questions, a apparmor profile for `/usr/local/sbi
 
 Here is mine:
 
+```apparmor
     # Last Modified: Wed Jul 25 11:33:59 2012
     #include <tunables/global>
 
@@ -90,6 +92,7 @@ Here is mine:
       owner /var/run/nginx.pid rw,
       /var/www/** r,
     }
+```
 
 # Updating the profile for some time
 Unless you precisely know what the program is doing it is a good idea to let it live for some time and gather the logs that will improve your Apparmor profile.
