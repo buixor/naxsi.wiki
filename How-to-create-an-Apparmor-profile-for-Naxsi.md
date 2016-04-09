@@ -1,24 +1,29 @@
 # Introduction
-If you care about process access control on a AppArmor enabled GNU/Linux platform, and you are using Naxsi, this article is for you.
+If you care about process access control on a [AppArmor]( http://apparmor.net ) enabled *GNU/Linux* platform, and you are using Naxsi, this article is for you.
 
 Of course defining a AppArmor profile is not straight forward and must be customized. AppArmor developers know that and provided tools easing the creation of application profiles.
 
 Of course, path to files may change depending on your local setup.
 
 # Requirements
+
 You basically need:
-* A GNU/Linux plateform with kernel support for AppArmor (Ubuntu in this example)
-* “apt-get install apparmor-utils”
+* A GNU/Linux platform with kernel support for AppArmor, [Ubuntu]( http://www.ubuntu.com/ ) for example
+* `apt-get install apparmor-utils`
 * A running Nginx/Naxsi
 * A couple of minutes
 
 # Generating the profile
-Simple, as root:
 
-    aa-genprof /usr/local/sbin/nginx
+As root, run the following command to generate a profile:
+
+```
+aa-genprof /usr/local/sbin/nginx
+```
 
 Then answer the few questions:
 
+```
     Connecting to repository.....
 
     WARNING: Error fetching profiles from the repository:
@@ -41,7 +46,9 @@ Then answer the few questions:
 
     [(S)can system log for SubDomain events] / (F)inish
 
+
 Now stop, start, reload, restart Nginx in order to generate apparmor logs. Then press 'S'
+
 
     Reading log entries from /var/log/messages.
     Updating AppArmor profiles in /etc/apparmor.d.
@@ -85,7 +92,7 @@ Here is mine:
     }
 
 # Updating the profile for some time
-Unless you precisely know what the program is doing it is a good idea to let it live for some time and gather the logs that will improve your apparmor profile.
+Unless you precisely know what the program is doing it is a good idea to let it live for some time and gather the logs that will improve your Apparmor profile.
 
 So we activate the complain mode of AppArmor:
 
@@ -103,6 +110,6 @@ This command will simply go through the logs and ask you about updating Nginx pr
 
 Yep that's all!
 
-BUT! Unauthorized access catched by AppArmor in enforce mode will NOT generate you extra logs! For that you need the “audit” mode (aa-audit). Sadly the audit mode also logs authorized access so it can rapidly become unreadable (you read dmesg output all the time don't you?)
+BUT! Unauthorized access caught by AppArmor in enforce mode will NOT generate you extra logs! For that you need the “audit” mode (aa-audit). Sadly the audit mode also logs authorized access so it can rapidly become unreadable (you read dmesg output all the time don't you?)
 
 Enjoy Naxsi and Apparmor!
