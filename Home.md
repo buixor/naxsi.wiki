@@ -8,6 +8,7 @@ Welcome to naxsi wiki !
 * [[FAQ|FAQ]]
 
 ### Understanding Naxsi
+* [[Internal and core rules|embedded_rules]]
 * [[Understand Naxsi Whitelists|Whitelists]]
 * [[Understanding naxsi's rules syntax|RulesSyntax]]
 * [[Understanding Naxsi exceptions|NaxsiLogs]]
