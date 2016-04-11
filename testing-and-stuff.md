@@ -1,22 +1,24 @@
 Here are the things including in naxsi to allow testing and code coverage :)
 
-
 ## Unit Tests
 
-Naxsi comes with unit tests. It is very usefull for people wanting to modify naxsi, build packages, test it on exotic setups. We try to keep on as high as possible code coverage !
+Naxsi comes with [unit tests]( https://github.com/nbs-system/naxsi/tree/master/t ).
+This is very useful for people wanting to modify naxsi, build packages, test it on exotic setups, …
+We try to keep on as high as possible [code coverage]( http://codecov.io/github/nbs-system/naxsi?branch=master )!
 
-1. Untar nginx code source in /tmp/nginx/.
-2. Setup naxsi for unit testing (from naxsi_src).
- * make re  : This will compile naxsi for run from /tmp/
- * make deploy : Deploy a minimal naxsi in /tmp/naxsi_ut/ (running on high port)
- * make test : Run the unit tests
+This is how you can run them:
+
+1. Untar [nginx code source]( http://nginx.org/en/download.html ) in `/tmp/nginx/`.
+2. Setup naxsi for unit testing (from [naxsi_src]( https://github.com/nbs-system/naxsi/tree/master/naxsi_src )).
+ * `make re` will compile naxsi to run from `/tmp/`
+ * `make deploy ` will deploy a minimal naxsi in `/tmp/naxsi_ut/` (running on high port)
+ * `make test` will run the unit tests
 3. It will give you a pass/fail result.
-4. Look at /tmp/naxsicov.html/, you will get a code coverage report.
+4. Look at the resulting `/tmp/naxsicov.html/` to get a code coverage report.
 
 ## Coverity
 
-Coverity is cool enough to allow open-source projects to use their cloud solutions for free.
-We do submit builds for every release. If you want to have access to detail results (ie. doing security assessment on naxsi), get in touch with us !
+[Coverity]( https://scan.coverity.com/projects/1883 ) is cool enough to allow open-source projects to use their cloud solutions for free. We do submit builds for every release. If you want to have access to detail results (ie. doing security assessment on naxsi), get in touch with us!
 
 
 
