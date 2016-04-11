@@ -78,9 +78,7 @@ $URL_X:^/foo$|$ARGS_VAR_X:^bar$ : GOOD
 
 ### Regex Whitelist Examples
 
-Available only in [naxsi 0.52]( https://github.com/nbs-system/naxsi/releases/tag/0.52 ) and later
-
-- [Regex-Testing via regexpal.com](http://regexpal.com/)
+Available only in [naxsi 0.52]( https://github.com/nbs-system/naxsi/releases/tag/0.52 ) and later.
 
 Disable rule `#1000` in all GET arguments containing `meh`:
 
