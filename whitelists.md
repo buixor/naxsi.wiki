@@ -14,7 +14,7 @@ Which rule ID(s) are whitelisted. Possible syntax are:
 * `wl:42,41,43` : Whitelist rules `42`, `41` and `43`
 * `wl:-42` : Whitelist all user rules (`>= 1000`), excepting rule `42`
 
-#### '''mz:''' (MatchZones)
+#### **mz:** (MatchZones)
 
 Specify the zones (see below) in which the exception is allowed. Existing Zones are the following :
 
