@@ -77,7 +77,8 @@ $URL_X:^/foo$|$ARGS_VAR_X:^bar$ : GOOD
 ```
 
 ### Regex Whitelist Examples
-'''Available only in naxsi 0.52 and later
+
+Available only in [naxsi 0.52]( https://github.com/nbs-system/naxsi/releases/tag/0.52 ) and later
 
 - [Regex-Testing via regexpal.com](http://regexpal.com/)
 
