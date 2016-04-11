@@ -1,17 +1,17 @@
 
 # Internal rules
 
-Naxsi (>= 0.53) comes with a predefined set of rules with the following id:
+[Naxsi (>= 0.53)]( https://github.com/nbs-system/naxsi/tree/0.53 ) comes with a predefined set of rules with the following id:
 
-- 1 - "weird request" : This a generic exception used for improperly formatted requests.
-- 2 - "big request" : Request is too big and has been buffered to disk by nginx.
-- 10 - "uncommon hex encoding" : Encoding suggests this might be an escape attempt.
-- 11 - "uncommon content-type" : Content-type of BODY is unknown / cannot be parsed.
-- 12 - "uncommon URL" : URL is malformed
-- 13 - "uncommon post format" : malformed boundary or content-disposition
-- 14 - "uncommon post boundary" : BODY boundary line is malformed, or boundary breaks RFC
-- 15 - invalid JSON - gets parsed when application/json is detected (experimental as of summer 2014)
-- 16 - "empty body" : POST with empty BODY (>= 0.53-1 - was merged with id:11 before)
+- `1`  - "weird request" : This a generic exception used for improperly formatted requests.
+- `2`  - "big request" : Request is too big and has been buffered to disk by nginx.
+- `10` - "uncommon hex encoding" : Encoding suggests this might be an escape attempt.
+- `11` - "uncommon content-type" : Content-type of BODY is unknown / cannot be parsed.
+- `12` - "uncommon URL" : URL is malformed
+- `13` - "uncommon post format" : malformed boundary or content-disposition
+- `14` - "uncommon post boundary" : BODY boundary line is malformed, or boundary breaks RFC
+- `15` - invalid JSON - gets parsed when application/json is detected (experimental as of summer 2014)
+- `16` - "empty body" : POST with empty BODY (>= 0.53-1 - was merged with `id:11` before)
 
 
 ## naxsi-core.rules
