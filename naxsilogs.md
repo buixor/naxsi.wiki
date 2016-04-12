@@ -1,4 +1,4 @@
-# NAXSI_FMT
+### NAXSI_FMT
 
 NAXSI_FMT are the lines you can see in your error.log :
 
@@ -52,7 +52,7 @@ cscoreX=[score_tag]
 scoreX=[score_value]
 ```
 
-# NAXSI_EXLOG
+### NAXSI_EXLOG
 
 NAXSI_EXLOG is a complement to [[naxsilogs]]. Along with exceptions, it contains actual content of the matched request. While NAXSI_FMT only contains IDs and location of exception, NAXSI_EXLOG provides actual content, allowing you to easily decide if it's a false positive or not.
 
@@ -69,7 +69,7 @@ This feature is provided by [[DynamicModifiers]].
 2013/05/30 20:47:05 [error] 10804#0:*1 NAXSI_FMT: ip=127.0.0.1&server=127.0.0.1&uri=/&learning=0&vers=0.50&total_processed=1&total_blocked=1&zone0=ARGS&id0=1302&var_name0=a, client: 127.0.0.1, server: , request: "GET /?a=a<>bcd HTTP/1.0", host: "127.0.0.1"
 ```
 
-# Naxsi Internal IDs
+### Naxsi Internal IDs
 
 "User defined" rules are supposed to have IDs > `1000`.
 
