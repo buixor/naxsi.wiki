@@ -33,9 +33,6 @@ Check that `learningMode` is disabled, that `naxsi_core.rules` is included, and 
 ## I downloaded / installed packages from X, but I don't have this feature / new learning tools?
 Naxsi is a young and evolving project and distributions cannot always keep up. Use the source luke, as documented  [[here|installation]].
 
-## Which version of naxsi is suitable for which nginx version?
-All naxsi version should work on all nginx version, except maybe very old version (< 0.8.54), that you shouldn't run anyway.
-
 ## Why do you keep radically changing learning tools?
 Because it's a not-that-easy problem, and we haven't found a satisfying solution yet. If you have ideas about how we could do it better, please tell us!
 
