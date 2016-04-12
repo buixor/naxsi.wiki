@@ -1,1 +1,0 @@
-Looking for naxsi on windows with nginx? have a look at http://nginx-win.ecsds.eu/
