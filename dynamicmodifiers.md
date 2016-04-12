@@ -1,6 +1,6 @@
 ### naxsi dynamic configuration (aka nginx vars)
 
-Since 0.49, naxsi supports a limited set of boolean variables that can be set to `0` or `1` to override or modify its behaviour.
+Since [0.49]( https://github.com/nbs-system/naxsi/tree/0.49 ), naxsi supports a limited set of boolean variables that can be set to `0` or `1` to override or modify its behaviour.
 
 * `naxsi_flag_learning` can override Naxsi learning flag.
 * `naxsi_flag_post_action` may be used to disable `post_action` in learning mode.
