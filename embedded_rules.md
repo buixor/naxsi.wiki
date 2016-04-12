@@ -12,6 +12,8 @@ Since its [0.53 release]( https://github.com/nbs-system/naxsi/tree/0.53 ), naxsi
 - `14` - "uncommon post boundary" : BODY boundary line is malformed, or boundary breaks RFC
 - `15` - invalid JSON - gets parsed when application/json is detected (experimental as of summer 2014)
 - `16` - "empty body" : POST with empty BODY, available since [naxsi 0.53-1]( https://github.com/nbs-system/naxsi/tree/0.53 ), was merged with `id:11` before.
+- `17` - "Libinjection SQL" : Libinjection SQL detection was triggered.
+- `18` - "Libinjection XSS" : Libinjection XSS detection was triggered.
 
 
 ## naxsi-core.rules
