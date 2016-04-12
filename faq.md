@@ -36,3 +36,5 @@ Naxsi is a young and evolving project and distributions cannot always keep up. U
 ## Why do you keep radically changing learning tools?
 Because it's a not-that-easy problem, and we haven't found a satisfying solution yet. If you have ideas about how we could do it better, please tell us!
 
+## Can I run naxsi on Windows
+No one tried that yet, but feel free to go down the [rabbit hole]( http://nginx-win.ecsds.eu/ )
