@@ -49,7 +49,7 @@ FromDate=a1'+or&ToDate=<>amount+and'
 * Multiple quotes
 * `<>` Signs
 
-#### Bypass #3 : PT Research ==
+#### Bypass #3 : PT Research
 
 ##### Payload
 
