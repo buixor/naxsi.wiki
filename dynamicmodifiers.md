@@ -53,7 +53,7 @@ If the `naxsi_flag_learning` variable is present, this value will override naxsi
 ```
 
 ### naxsi_flag_post_action
-The [post_action]( http://wiki.nginx.org/HttpCoreModule#post_action ) option can be used by naxsi to literally forward a request to the `DeniedUrl` location. It is on by default until [naxsi 0.50]( https://github.com/nbs-system/naxsi/tree/0.50 ) (a souvenir from `nx_intercept`) and is off by default since [naxsi 0.51]( https://github.com/nbs-system/naxsi/tree/0.51 ), because of the switch to [[nxutil]].
+The [post_action]( http://wiki.nginx.org/HttpCoreModule#post_action ) option can be used by naxsi to literally forward a request to the `DeniedUrl` location. It is on by default until [naxsi 0.50]( https://github.com/nbs-system/naxsi/tree/0.50 ) (a souvenir from `nx_intercept`) and is off by default since [naxsi 0.51]( https://github.com/nbs-system/naxsi/tree/0.51 ).
 
 Using this might lead to unpredictable behaviour, you have been warned.
 
