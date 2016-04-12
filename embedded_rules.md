@@ -17,7 +17,7 @@ Since its [0.53 release]( https://github.com/nbs-system/naxsi/tree/0.53 ), naxsi
 ## naxsi-core.rules
 
 Naxsi ships with a [basic core-rule-set]( https://github.com/nbs-system/naxsi/blob/master/naxsi_config/naxsi_core.rules )
-that protects against common attacks:
+that protects against common attacks. Those Core-Rules should always be loaded.
 
 - SQL-Injections (1000-1099)
 - Obvious RemoteFileInclusions (1100-1199)
@@ -25,5 +25,3 @@ that protects against common attacks:
 - Cross Site Scripting (1300-1399)
 - Basic Evading tricks (1400-1500)
 - File uploads (1500-1600)
-
-Those Core-Rules should always be loaded 
