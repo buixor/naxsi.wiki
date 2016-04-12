@@ -75,17 +75,4 @@ This feature is provided by [[DynamicModifiers]].
 
 IDs inferior `1000` are reserved for [[naxsi internal rules|embedded_rules]], which are usually related to protocol sanity and things that cannot be expressed through regular expressions or string matches.
 
-Think twice before whitelisting one of those IDs, as it might partially/totally disable naxsi. (ie. ID 1 & 2)
-
-
-  * 1 - "weird request" : This a generic exception used for improperly formatted requests.
-  * 2 - "big request" : Request is too big and has been buffered to disk by nginx, naxsi won't parse it.
-  * 10 - "uncommon hex encoding" : Encoding suggests this might be an escape attempt.
-  * 11 - "uncommon content-type" : Content-type of BODY is unknown / cannot be parsed.
-  * 12 - "uncommon URL" : URL is malformed.
-  * 13 - "uncommon post format" : malformed boundary or content-disposition.
-  * 14 - "uncommon post boundary" : BODY boundary line is malformed, or boundary breaks RFC.
-  * 15 - "invalid JSON" : Malformed JSON (only when content-type==application/json).
-  * 16 - "empty body" : POST with empty BODY (>= 0.53-1 - was merged with id:11 before).
-  * 17 - "Libinjection SQL" : Libinjection SQL detection was triggered.
-  * 18 - "Libinjection XSS" : Libinjection XSS detection was triggered.
+Think twice before whitelisting one of those IDs, as it might partially/totally disable naxsi.
