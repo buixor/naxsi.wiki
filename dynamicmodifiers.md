@@ -53,12 +53,11 @@ If the `naxsi_flag_learning` variable is present, this value will override naxsi
 ```
 
 ### naxsi_flag_post_action
+
 The [post_action]( http://wiki.nginx.org/HttpCoreModule#post_action ) option can be used by naxsi to literally forward a request to the `DeniedUrl` location. It is on by default until [naxsi 0.50]( https://github.com/nbs-system/naxsi/tree/0.50 ) (a souvenir from `nx_intercept`) and is off by default since [naxsi 0.51]( https://github.com/nbs-system/naxsi/tree/0.51 ).
 
-Using this might lead to unpredictable behaviour, you have been warned.
-
 ### naxsi_flag_enable
-If the `naxsi_flag_enable` variable is present and set to 0, naxsi will be disabled in this request. This allows you to partially disable naxsi in specific conditions. To completely disable naxsi for "trusted" users :
+If the `naxsi_flag_enable` variable is present and set to `0`, naxsi will be disabled in this request. This allows you to partially disable naxsi in specific conditions. To completely disable naxsi for "trusted" users :
  
 ```nginx
  set $naxsi_flag_enable 0;
@@ -68,7 +67,7 @@ If the `naxsi_flag_enable` variable is present and set to 0, naxsi will be disab
 ```
 
 ### naxsi_extensive_log
-If present (and set to “1”), this variable will force naxsi to log the CONTENT of variable matching rules.
+If present and set to `1`, this variable will force naxsi to log the CONTENT of variable matching rules.
 Because of a potential impact on performance, use this with caution. Naxsi will log those to nginx’s error_log, ie:
  
 ```
