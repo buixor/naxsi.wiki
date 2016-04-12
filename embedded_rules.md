@@ -1,7 +1,7 @@
 
 # Internal rules
 
-[Naxsi (>= 0.53)]( https://github.com/nbs-system/naxsi/tree/0.53 ) comes with a predefined set of rules with the following id:
+Since its [0.53 release]( https://github.com/nbs-system/naxsi/tree/0.53 ), naxsi comes with a predefined set of rules with the following id:
 
 - `1`  - "weird request" : This a generic exception used for improperly formatted requests.
 - `2`  - "big request" : Request is too big and has been buffered to disk by nginx.
