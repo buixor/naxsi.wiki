@@ -22,7 +22,6 @@ Welcome to naxsi wiki !
 ### Extras
 * [[Naxsi behaviour against obfuscated/complex payloads|naxsivsobfuscated]]
 * [[Naxsi behaviour against web app scanner|naxsivsappscan]]
-* [[Compatibility|Compatibility]]
 * [[A fail2ban profile for Naxsi|A-fail2ban-profile-for-Naxsi]]
 * [[How to create an AppArmor profile for Naxsi|How-to-create-an-Apparmor-profile-for-Naxsi]]
 * [[Unit tests, code coverage…|testing-and-stuff]]
