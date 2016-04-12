@@ -12,7 +12,7 @@ Naxsi should be working with all Nginx versions superior to 0.8.X.
 To install it from source, we need to fetch both nginx and naxsi sources.
 
 #### Import Source Signing Keys
-Import [Nginx signing keys]( http://nginx.org/en/pgp_keys.html ) and [naxsi's one](https://pgp.mit.edu/pks/lookup?op=get&search=0x251A28DE2685AED4)).
+Import [Nginx signing keys]( http://nginx.org/en/pgp_keys.html ) and [naxsi's one](https://pgp.mit.edu/pks/lookup?op=get&search=0x251A28DE2685AED4).
 
 _note_ : Signed releases of naxsi started at [0.54rc3]( https://github.com/nbs-system/naxsi/tree/0.54rc3 ).
 
