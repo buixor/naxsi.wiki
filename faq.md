@@ -22,7 +22,7 @@ You could also set different vhosts (with associated locations) up, and define s
 
 Setup your RequestDenied as follow :
 
-```
+```nginx
 location /RequestDenied {
   return 500;
 }
