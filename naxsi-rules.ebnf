@@ -18,6 +18,7 @@ Signature
 	 ('mz:'  ( ('$URL:' '/literal' | ) '|'  (( '$ARGS_VAR:' | '$BODY_VAR:' | '$HEADERS_VAR:' ) 'literal' |) | 
 	   ('$URL_X:' '^/regex$' | ) '|' (( '$ARGS_VAR_X:' | '$BODY_VAR_X:' | '$HEADERS_VAR_X:' ) '^regex$' | ))
 	 '|'  ( (  (('ARGS' | 'BODY' | 'HEADERS') '|' 'NAME' )  | ('URL' | 'FILE_EXT' )  | ) ) )
+	 'msg:human readable'
 
 
 
