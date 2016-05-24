@@ -3,20 +3,22 @@ BasicRule(s) are present at the location's configuration level. It is (most of t
 
 [[Images/Whitelist.png|whitelist-diagram]]
 
-```
-BasicRule wl:ID [mz:[$URL:target_url]|[match_zone]|[$ARGS_VAR:varname]|[$BODY_VAR:varname]|[$HEADERS_VAR:varname]|[NAME]]
-```
-
 #### **wl:ID** (WhiteList)
 
 Which rule ID(s) are whitelisted. Possible syntax are:
+
+[[Images/wl.png|wl-diagram]]
 
 * `wl:0` : Whitelist all rules
 * `wl:42` : Whitelist rule `#42`
 * `wl:42,41,43` : Whitelist rules `42`, `41` and `43`
 * `wl:-42` : Whitelist all user rules (`>= 1000`), excepting rule `42`
 
+
+
 #### **mz:** (MatchZones)
+
+[[Images/mz.png|mz-diagram]]
 
 Specify the zones (see below) in which the exception is allowed. Existing Zones are the following :
 
