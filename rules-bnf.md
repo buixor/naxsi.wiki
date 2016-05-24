@@ -2,12 +2,12 @@
 
 Rules are meant to search for patterns in parts of a request to detect attacks.
 
-ie. DROP any request containing the ' character in *any* GET argument :
-`MainRule id:424242 "str:'" "mz:ARGS" "s:DROP";`
+ie. DROP any request containing the string 'zz' in *any* GET argument :
+`MainRule id:424242 "str:zz" "mz:ARGS" "s:DROP";`
 
-Rules can be present at `location` level (BasicRule) or at `http` level (MainRule). Rules have the following syntax :
+Rules can be present at `location` level (BasicRule) or at `http` level (MainRule). 
 
-[[Images/rule_macro.png|RuleMacro-diagram]]
+Rules have the following syntax :
 
 [[Images/Rule.png|Rule-diagram]]
 
