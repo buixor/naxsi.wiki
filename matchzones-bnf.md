@@ -2,6 +2,9 @@
 
 Match Zones are present in rules and whitelists. It is used to specify where a pattern should be searched (rules) or where it should be allowed (whitelist).
 
+[[Images/mz.png|MatchZone-schema]]
+
+
 A match zone must specify a zone :
 
 - `ARGS`: GET args
