@@ -11,10 +11,7 @@ Rules have the following syntax :
 
 [[Images/rule_macro.png|Rule-macro]]
 
-
-[rule bnf](Images/rule.png)
-
-
+[Rule Schema](Images/Rule.png)
 
 Everything must be quoted with double quotes, except the id part.
 
