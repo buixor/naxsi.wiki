@@ -7,8 +7,7 @@ Whitelist
 	 'wl:' ('X' | 'X,Y...' | '-X' | '-X,-Y...' )
 	 ('mz:'  ( ('$URL:' '/literal' | ) '|'  (( '$ARGS_VAR:' | '$BODY_VAR:' | '$HEADERS_VAR:' ) 'literal' |) | 
 	   ('$URL_X:' '^/regex$' | ) '|' (( '$ARGS_VAR_X:' | '$BODY_VAR_X:' | '$HEADERS_VAR_X:' ) '^regex$' | ))
-	 '|'  ( (  (('ARGS' | 'BODY' | 'HEADERS') '|' 'NAME' )  | ('URL' | 'FILE_EXT' )  | ) ) )
-
+	 '|'  ( (  (('ARGS' | 'BODY' | 'HEADERS') '|' 'NAME' )  | ('URL' | 'FILE_EXT' | 'RAW_BODY')  | ) ) )
 
 
 Rule
@@ -17,13 +16,17 @@ Rule
 	 ('str:literal' | 'rx:^regex$' | 'd:libinj_xss' | 'd:libinj_sql')
 	 ('mz:'  ( ('$URL:' '/literal' | ) '|'  (( '$ARGS_VAR:' | '$BODY_VAR:' | '$HEADERS_VAR:' ) 'literal' |) | 
 	   ('$URL_X:' '^/regex$' | ) '|' (( '$ARGS_VAR_X:' | '$BODY_VAR_X:' | '$HEADERS_VAR_X:' ) '^regex$' | ))
-	 '|'  ( (  (('ARGS' | 'BODY' | 'HEADERS') '|' 'NAME' )  | ('URL' | 'FILE_EXT' )  | ) ) )
+	 '|'  ( (  (('ARGS' | 'BODY' | 'HEADERS') '|' 'NAME' )  | ('URL' | 'FILE_EXT' | 'RAW_BODY')  | ) ) )
 	 'msg:human readable'
+	 's:' (
+	      'DROP' | 'BLOCK' | 'ALLOW' | 'LOG' | 
+	      ('$' 'LABEL' ':' 'SCORE')
+	      )
 
 
 
 rule_macro
-	  ::= KeyWord (negative|) id sig mz msg
+	  ::= KeyWord (negative|) id sig mz msg score
 
 Whitelist_macro
 	  ::= KeyWord wl (mz|)
@@ -45,8 +48,14 @@ wl
 mz
 	  ::= ('mz:'  ( ('$URL:' '/literal' | ) '|'  (( '$ARGS_VAR:' | '$BODY_VAR:' | '$HEADERS_VAR:' ) 'literal' |) | 
 	   ('$URL_X:' '^/regex$' | ) '|' (( '$ARGS_VAR_X:' | '$BODY_VAR_X:' | '$HEADERS_VAR_X:' ) '^regex$' | ))
-	 '|'  ( (  (('ARGS' | 'BODY' | 'HEADERS') '|' 'NAME' )  | ('URL' | 'FILE_EXT' )  | ) ) )
+	 '|'  ( (  (('ARGS' | 'BODY' | 'HEADERS') '|' 'NAME' )  | ('URL' | 'FILE_EXT' | 'RAW_BODY')  | ) ) )
 
 msg
 	  ::= 'msg:human readable string'
+
+score
+	  ::= 	 's:' (
+	      'DROP' | 'BLOCK' | 'ALLOW' | 'LOG' | 
+	      ('$' 'LABEL' ':' 'SCORE')
+	      )
 

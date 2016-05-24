@@ -1,0 +1,30 @@
+
+
+ * Introduction (what is naxsi, what for, what not for)
+   - supported formats (x-www / urlencoded / json)
+ * Basic Setup
+   - link to nginx doc
+   - installing naxsi (+ core_rules)
+   - installing ES
+   - installing Kibana
+ * Naxsi configuration
+   - rules
+   - whitelists
+   - checkrules
+   - requestdenied
+   * zoom: match-zones
+
+ * Naxsi usage
+   - learning tools
+   - naxsi dynamic modifiers
+   - reading naxsi logs
+   - libinjection integration
+ * Extra(s)
+   - ...
+  
+
+
+todo:
+ - fix BNF rules pour s:
+ - ajout de la zone RAW_BODY
+

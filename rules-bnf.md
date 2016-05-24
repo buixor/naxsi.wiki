@@ -1,30 +1,19 @@
-Naxsi is using a simple key-value system for its rules. For example `MainRule "msg:this is a message" "str:searchstring"  "mz:URL|BODY|ARGS" "s:$XSS:8" id:12345678990;` is a *main* rule with the *id* 12345678990, that search the string `searchstring` in the *url*, the *body* and the *arguments* of the request, and upon match, it will increase the `XSS` score by 8.
+### Rules
+
+Rules are meant to search for patterns in parts of a request to detect attacks.
+
+ie. DROP any request containing the ' character in *any* GET argument :
+`MainRule id:424242 "str:'" "mz:ARGS" "s:DROP";`
+
+Rules can be present at `location` level (BasicRule) or at `http` level (MainRule). Rules have the following syntax :
+
+[[Images/Rule.png|Rule-diagram]]
 
 Everything must be quoted with double quotes, except the id part.
 
-```
+#### Match Pattern
 
-MainRule "msg:this is a message" "str:searchstring"  "mz:URL|BODY" "s:$XSS:8" id:12345;
- |          |                      |                   |                 |     +-> UNIQUE ID     
- |          |                      |                   |                 |
- |          |                      |                   |                 +-> SCORE
- |          |                      |                   |
- |          |                      |                   +-> MZ
- |          |                      |
- |          |                      +-> SearchString/RegEx
- |          |
- |          +-> MESSAGE
- |
- +-> RuleDesignator
-```
-
-## Designator
-Either `MainRule` or `BasicRule`.
-
-BasicRule and MainRule can be used either for rules or whitelist.
-The difference is the scope : BasicRule is valid in location {} context, while MainRule is valid at http {} context.
-
-## Match Pattern (str:... rx:...)
+[[Images/sig.png|Sig-Digram]]
 
 **Match pattern** can be a regular expression or a string match:
 
@@ -36,18 +25,22 @@ The difference is the scope : BasicRule is valid in location {} context, while 
 Using plain string match when possible is recommended, as it's way faster.
 All strings *must* be lowercase, since naxsi's matches are case insensitive.
 
-## Human readable message (msg:...)
+#### Human readable message (msg:...)
 
 **msg** is a string describing the pattern. This is mostly used for analyzing and to have some human-understandable text.
 
+#### Score section (s:...)
 
-## Score section (s:...)
+[[Images/score.png|Score-Diagram]]
 
 **s** is the score section. You can create "named" counters: `s:$FOOBAR:4` will increase counter `$FOOBAR` value by 4. One rule can increase several scores: `s:$FOO:4,$BAR:8` will increase both `$FOO` by `4` and `$BAR` by `8`. A rule can as well directly specifiy an action such a BLOCK (blocks the request in non-learning mode) or DROP (blocks the request **even** in learning mode)
 
-## Match Zone (mz:...)
+#### **mz:** (MatchZones)
 
-**mz** is the match zone, defining which part of the request will be inspected by the rule (or the whitelist, it works in the same way).
+[[Images/mz.png|mz-diagram]]
+
+
+**mz** is the match zone, defining which part of the request will be inspected by the rule.
 
 `mz:BODY|URL|ARGS|$HEADERS_VAR:Cookie` means that pattern will be searched in the whole *body* (content and name of each var), as well as in **url** (before the '?') and in the get **arguments** (content and name of each var).
 

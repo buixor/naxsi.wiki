@@ -1,7 +1,15 @@
-### BasicRule
-BasicRule(s) are present at the location's configuration level. It is (most of the time) used to create whitelists. BasicRule syntax is :
+### Whitelists
+
+Whitelists are meant to instruct naxsi to ignore specific patterns in specific context(s) to avoid false positives.
+ie. Allow the ' character in the field named `term` at url /search :
+`BasicRule wl:1013 "mz:$ARGS_VAR:term|$URL:/search";`
+
+Whitelists can be present at `location` level (BasicRule) or at `http` level (MainRule). 
+Whitelists have the following syntax :
 
 [[Images/Whitelist.png|whitelist-diagram]]
+
+Everything must be quoted with double quotes, except the wl part.
 
 #### **wl:ID** (WhiteList)
 
@@ -14,27 +22,14 @@ Which rule ID(s) are whitelisted. Possible syntax are:
 * `wl:42,41,43` : Whitelist rules `42`, `41` and `43`
 * `wl:-42` : Whitelist all user rules (`>= 1000`), excepting rule `42`
 
-
-
 #### **mz:** (MatchZones)
 
 [[Images/mz.png|mz-diagram]]
 
-Specify the zones (see below) in which the exception is allowed. Existing Zones are the following :
+Specify the [[zones|zones]] in which the exception is allowed. 
 
--  `ARGS`: GET args
-- `$ARGS_VAR `: named GET argument 
-- `$ARGS_VAR_X`: regex matching the name of a GET argument
-- `HEADERS `: HTTP Headers 
-- `$HEADERS_VAR ` : named HTTP header 
-- `$HEADERS_VAR_X`: regex matching a named HTTP header 
-- `BODY `: POST args (and RAW_BODY)
-- `$BODY_VAR `: named POST argument 
-- `$BODY_VAR_X`: regex matching the name of a POST argument
-- `URL`: The URL (before '?') 
-- `$URL`: The specified URL 
-- `$URL_X`: regex matching the URL (before '?')
-- `FILE_EXT`: Filename (in a multipart POST containing a file) 
+*note:* In whitelist context, each matchzone item must be satisfied for the whitelist to be applied.
+
 
 ### Whitelist Example
 
@@ -70,7 +65,7 @@ BasicRule wl:1000 "mz:ARGS|NAME";
 
 ### Notes
 
-- A zone can be suffixed with `|NAME`, meaning the rule matched in the name of the variable, but not its content.
+- A zone (ARGS,BODY,HEADERS) can be suffixed with `|NAME`, meaning the rule matched in the name of the variable, but not its content.
 - Both matchzone content and patterns (`rx:`/`str:`) must be in lower-case, as naxsi is case insensitive
 - `RAW_BODY` whitelists are written just as any `BODY` whitelist, see [[rulessyntax]] 
 - A whitelist can't mix `_X` elements with `_VAR` or `$URL` items. ie:
