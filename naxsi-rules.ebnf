@@ -4,14 +4,14 @@
 
 Whitelist
          ::= (BasicRule | MainRule | basic_rule | main_rule) 
-	 'wl:' ('X' | 'X,Y'+ | '-X' | '-X,-Y'+ )
+	 'wl:' ('X' | 'X,Y...' | '-X' | '-X,-Y...' )
 	 ('mz:'  ( ('$URL:' '/literal' | ) '|'  (( '$ARGS_VAR:' | '$BODY_VAR:' | '$HEADERS_VAR:' ) 'literal' |) | 
 	   ('$URL_X:' '^/regex$' | ) '|' (( '$ARGS_VAR_X:' | '$BODY_VAR_X:' | '$HEADERS_VAR_X:' ) '^regex$' | ))
 	 '|'  ( (  (('ARGS' | 'BODY' | 'HEADERS') '|' 'NAME' )  | ('URL' | 'FILE_EXT' )  | ) ) )
 
 
 
-Signature
+Rule
          ::= (BasicRule | MainRule | basic_rule | main_rule) 
 	 'id:X'
 	 ('str:literal' | 'rx:^regex$' | 'd:libinj_xss' | 'd:libinj_sql')
@@ -22,7 +22,7 @@ Signature
 
 
 
-Signature_macro
+rule_macro
 	  ::= KeyWord (negative|) id sig mz msg
 
 Whitelist_macro
@@ -40,7 +40,7 @@ id
 	  ::= 'id:X'
 
 wl
-	  ::= 	'wl:' ('X' | 'X,Y'+ | '-X' | '-X,-Y'+ )
+	  ::= 	'wl:' ('X' | 'X,Y...' | '-X' | '-X,-Y...' )
 
 mz
 	  ::= ('mz:'  ( ('$URL:' '/literal' | ) '|'  (( '$ARGS_VAR:' | '$BODY_VAR:' | '$HEADERS_VAR:' ) 'literal' |) | 
