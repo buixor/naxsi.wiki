@@ -4,6 +4,8 @@ Match Zones are present in rules and whitelists. It is used to specify where a p
 
 [[Images/mz.png|MatchZone-schema]]
 
+![test](Images/mz.png)
+
 
 A match zone must specify a zone :
 
