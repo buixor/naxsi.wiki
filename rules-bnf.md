@@ -9,7 +9,11 @@ Rules can be present at `location` level (BasicRule) or at `http` level (MainRul
 
 Rules have the following syntax :
 
+[[Images/rule_macro.png|Rule-macro]]
+
 [[Images/Rule.png|Rule-diagram]]
+_bnf_
+
 
 Everything must be quoted with double quotes, except the id part.
 
