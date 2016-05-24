@@ -15,6 +15,12 @@ Rules have the following syntax :
 
 Everything must be quoted with double quotes, except the id part.
 
+## ID (id:...)
+
+`id:num` is the *unique* numerical ID of the rule, that will be used in `NAXSI_FMT` or whitelists.
+
+IDs inferior to `1000` are reserved for naxsi internal rules (protocol mismatch etc.)
+
 #### Match Pattern
 
 [[Images/sig.png|Sig-Digram]]
@@ -29,30 +35,20 @@ Everything must be quoted with double quotes, except the id part.
 Using plain string match when possible is recommended, as it's way faster.
 All strings *must* be lowercase, since naxsi's matches are case insensitive.
 
-#### Human readable message (msg:...)
-
-**msg** is a string describing the pattern. This is mostly used for analyzing and to have some human-understandable text.
-
-#### Score section (s:...)
-
-[[Images/score.png|Score-Diagram]]
-
-**s** is the score section. You can create "named" counters: `s:$FOOBAR:4` will increase counter `$FOOBAR` value by 4. One rule can increase several scores: `s:$FOO:4,$BAR:8` will increase both `$FOO` by `4` and `$BAR` by `8`. A rule can as well directly specifiy an action such a BLOCK (blocks the request in non-learning mode) or DROP (blocks the request **even** in learning mode)
-
 #### **mz:** (MatchZones)
 
-[[Images/mz.png|mz-diagram]]
-
+Please refer to [Match Zones](matchzones-bnf) for details.
 
 **mz** is the match zone, defining which part of the request will be inspected by the rule.
 
-`mz:BODY|URL|ARGS|$HEADERS_VAR:Cookie` means that pattern will be searched in the whole *body* (content and name of each var), as well as in **url** (before the '?') and in the get **arguments** (content and name of each var).
+In rules, all matchzones but `$URL*:` are treated as *OR* conditions :
 
-`$HEADERS_VAR:Cookie` means that the pattern will be as well applied to the HTTP header named `Cookie`. Filenames of file uploads can be check as well with the `FILE_EXT` zone. 
+`MainRule id:4242 str:z "mz:$ARGS_VAR:X|BODY";`
 
-See [Whitelists generation]( whitelists ), as same `mz:` usage applies. ie. `mz:$URL:/foo|$ARGS_VAR:arg42` will create a rule that will only be looked against GET argument `arg42` of request to URL `/foo`. (**fixed in >= 0.55rc2**)
+means pattern 'z' will be searched in GET var 'X' and *all* BODY vars.
 
-You can as well use the `_X` (>= 0.52) equivalents, that allows you to create matchzone matching regular expressions, for example: `mz:$URL_X:^/foobar[0-9]+$` to match URLs such as `foobar1`, `foobar000`, etc. However, because of a known limitation, you can't use `|` character in your `_X` regular expressions, because it is used as a field separator by naxsi rule parsing.
+
+
 
 Starting from naxsi **0.55rc0**, for unknown content-types, you can use the `RAW_BODY` match-zone. `RAW_BODY` rules looks like that:
 
@@ -89,11 +85,15 @@ BasicRule wl:4241 "mz:$URL:/rata|BODY";
 
 For rules, each item of the match zone is considered inclusive **OR** (with the exception of $URL / $URL_X that **must** be satisfied if present in match-zone).
 
-## ID (id:...)
+#### Human readable message (msg:...)
 
-**id** is the ID of the rule, that will be used in `NAXSI_FMT` or to whitelist it.
+**msg** is a string describing the pattern. This is mostly used for analyzing and to have some human-understandable text.
 
-IDs inferior to `1000` are reserved for naxsi internal rules (protocol mismatch etc.)
+#### Score section (s:...)
+
+[[Images/score.png|Score-Diagram]]
+
+**s** is the score section. You can create "named" counters: `s:$FOOBAR:4` will increase counter `$FOOBAR` value by 4. One rule can increase several scores: `s:$FOO:4,$BAR:8` will increase both `$FOO` by `4` and `$BAR` by `8`. A rule can as well directly specifiy an action such a BLOCK (blocks the request in non-learning mode) or DROP (blocks the request **even** in learning mode)
 
 ## Negative Keyword (negative)
 

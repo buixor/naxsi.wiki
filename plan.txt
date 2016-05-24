@@ -13,7 +13,10 @@
    - checkrules
    - requestdenied
    * zoom: match-zones
-
+   * zoom: parsing-json
+   * zoom: RAW_BODY
+   * Examples: Whitelists
+   * Examples: Rules
  * Naxsi usage
    - learning tools
    - naxsi dynamic modifiers
