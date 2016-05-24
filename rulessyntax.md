@@ -30,10 +30,11 @@ The difference is the scope : BasicRule is valid in location {} context, while 
 
 * `rx:foo|bar` : will match `foo` or `bar`
 * `str:foo|bar` : will match `foo|bar`
+* `d:libinj_xss` : will match if libinjection says it's XSS (**>= 0.55rc2**)
+* `d:libinj_sql` : will match if libinjection says it's SQLi (**>= 0.55rc2**)
 
 Using plain string match when possible is recommended, as it's way faster.
 All strings *must* be lowercase, since naxsi's matches are case insensitive.
-
 
 ## Human readable message (msg:...)
 
@@ -42,7 +43,7 @@ All strings *must* be lowercase, since naxsi's matches are case insensitive.
 
 ## Score section (s:...)
 
-**s** is the score section. You can create "named" counters: `s:$FOOBAR:4` will increase counter `$FOOBAR` value by 4. One rule can increase several scores: `s:$FOO:4,$BAR:8` will increase both `$FOO` by `4` and `$BAR` by `8`.
+**s** is the score section. You can create "named" counters: `s:$FOOBAR:4` will increase counter `$FOOBAR` value by 4. One rule can increase several scores: `s:$FOO:4,$BAR:8` will increase both `$FOO` by `4` and `$BAR` by `8`. A rule can as well directly specifiy an action such a BLOCK (blocks the request in non-learning mode) or DROP (blocks the request **even** in learning mode)
 
 ## Match Zone (mz:...)
 
@@ -52,11 +53,11 @@ All strings *must* be lowercase, since naxsi's matches are case insensitive.
 
 `$HEADERS_VAR:Cookie` means that the pattern will be as well applied to the HTTP header named `Cookie`. Filenames of file uploads can be check as well with the `FILE_EXT` zone. 
 
-See [Whitelists generation]( whitelists ), as same `mz:` usage applies. ie. `mz:$URL:/foo|$ARGS_VAR:arg42` will create a rule that will only be looked against GET argument `arg42` of request to URL `/foo`.
+See [Whitelists generation]( whitelists ), as same `mz:` usage applies. ie. `mz:$URL:/foo|$ARGS_VAR:arg42` will create a rule that will only be looked against GET argument `arg42` of request to URL `/foo`. (**fixed in >= 0.55rc2**)
 
 You can as well use the `_X` (>= 0.52) equivalents, that allows you to create matchzone matching regular expressions, for example: `mz:$URL_X:^/foobar[0-9]+$` to match URLs such as `foobar1`, `foobar000`, etc. However, because of a known limitation, you can't use `|` character in your `_X` regular expressions, because it is used as a field separator by naxsi rule parsing.
 
-Starting from naxsi *0.55*, for unknown content-types, you can use the `RAW_BODY` match-zone. `RAW_BODY` rules looks like that:
+Starting from naxsi **0.55rc0**, for unknown content-types, you can use the `RAW_BODY` match-zone. `RAW_BODY` rules looks like that:
 
 ```
 MainRule id:4241 s:DROP str:RANDOMTHINGS mz:RAW_BODY;
@@ -89,6 +90,8 @@ BasicRule wl:4241 "mz:$URL:/rata|BODY";
     - **$HEADERS_VAR:Accept-Encoding**
 - **FILE_EXT** Filename (in a multipart POST containing a file)
 
+For rules, each item of the match zone is considered inclusive **OR** (with the exception of $URL / $URL_X that **must** be satisfied if present in match-zone).
+
 ## ID (id:...)
 
 **id** is the ID of the rule, that will be used in `NAXSI_FMT` or to whitelist it.
@@ -118,7 +121,7 @@ MainRule "msg:detection URL-Access" "str:/hidden.html" "mz:URL" "s:$ATTACK" id:1
 
 This will detect the string `jjoplmh` in the `cms` *GET* variable:
 ```
-MainRule "str:jjoplmh" "msg:Possible Wordpress-Plugin-Backdoor detected" "mz:ARGS|$ARGS_VAR:cms" "s:$UWA:8" id:42000347;
+MainRule "str:jjoplmh" "msg:Possible Wordpress-Plugin-Backdoor detected" "mz:$ARGS_VAR:cms" "s:$UWA:8" id:42000347;
 ```
 
 naxsi_core.rules contains examples of rules. See as well mex's [[Doxi rules | https://bitbucket.org/lazy_dogtown/doxi-rules]] for more rules examples (doxi is third party rules that will focus on emerging threats).
