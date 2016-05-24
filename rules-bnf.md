@@ -7,6 +7,8 @@ ie. DROP any request containing the ' character in *any* GET argument :
 
 Rules can be present at `location` level (BasicRule) or at `http` level (MainRule). Rules have the following syntax :
 
+[[Images/rule_macro.png|RuleMacro-diagram]]
+
 [[Images/Rule.png|Rule-diagram]]
 
 Everything must be quoted with double quotes, except the id part.
