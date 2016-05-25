@@ -23,7 +23,7 @@ IDs inferior to `1000` are reserved for naxsi internal rules (protocol mismatch 
 
 [[Images/sig.png|Sig-Digram]]
 
-**Match pattern** can be a regular expression or a string match:
+Match pattern can be a regular expression, a string match, or a call to a lib (libinjection) :
 
 * `rx:foo|bar` : will match `foo` or `bar`
 * `str:foo|bar` : will match `foo|bar`
@@ -37,8 +37,9 @@ All strings *must* be lowercase, since naxsi's matches are case insensitive.
 
 [[Images/score.png|Score-Diagram]]
 
-**s** is the score section. You can create "named" counters: `s:$FOOBAR:4` will increase counter `$FOOBAR` value by 4. One rule can increase several scores: `s:$FOO:4,$BAR:8` will increase both `$FOO` by `4` and `$BAR` by `8`. A rule can as well directly specifiy an action such a BLOCK (blocks the request in non-learning mode) or DROP (blocks the request **even** in learning mode)
-
+**s** is the score section. You can create "named" counters: `s:$FOOBAR:4` will increase counter `$FOOBAR` value by 4. One rule can increase several scores: `s:$FOO:4,$BAR:8` will increase both `$FOO` by 4 and `$BAR` by 8. 
+A rule can as well directly specifiy an action such a BLOCK (blocks the request in non-learning mode) or DROP (blocks the request **even** in learning mode)
+Named scores are later handled by [CheckRules](checkrules-bnf).
 
 #### MatchZone (mz:...)
 
