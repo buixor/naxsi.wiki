@@ -19,7 +19,7 @@
     - [ ] spike
     - [ ] ES/Kibana
  5. Naxsi Extras
-    - [ ] RAW_BODY
+    - [ ] Raw Body Parsing
     - [ ] libinjection integration
     - [ ] json support
  6. Examples
@@ -27,4 +27,6 @@
     - [x] [rules examples](rules-examples)
  7. Going deeper
     - [ ] Understanding naxsi logs
+    - [ ] Dynamic Modifiers
+    - [ ] Naxsi internal rules
 
