@@ -1,3 +1,5 @@
+Go to [Whitelists Explanation](whitelists-bnf)
+
 ### Static Whitelist Examples
 
 Totally disable rule #1000 for this location, matchzone is empty, so the whitelist always matches.
