@@ -22,6 +22,8 @@ Which rule ID(s) are whitelisted. Possible syntax are:
 * `wl:42,41,43` : Whitelist rules `42`, `41` and `43`
 * `wl:-42` : Whitelist all user rules (`>= 1000`), excepting rule `42`
 
+_note: you can't mix negative and positive ID(s) in whitelists_
+
 ### MatchZone (mz:...)
 
 Please refer to [Match Zones](matchzones-bnf) for details.
