@@ -1,30 +1,56 @@
 ## Match Zones
 
-Match Zones are present in rules and whitelists. It is used to specify where a pattern should be searched (rules) or where it should be allowed (whitelist).
+Match Zones *mz* are present in rules and whitelists. It is used to specify where a pattern should be searched (rules) or where it should be allowed (whitelist).
+Please note that matchzones behave a bit differently in rules and whitelists : In rules each condition is *OR* (ie. in `BODY` _or_ in `HEADERS`), 
+while in whitelist it's *AND* (ie. url must be `/foo` _and_ exception must happen in `ARGS`)
 
-[[Images/mz.png|MatchZone-schema]]
+### Global Zones
 
-[[Images/mz.png | width=1320]]
+4 main zones exist : URL, ARGS, HEADERS, BODY, and matchzone can be more or less restrictive.
 
-<img src="Images/mz.png" width="1320">
-
-
-A match zone must specify a zone :
+A mz can be wide :
 
 - `ARGS`: GET args
-- `$ARGS_VAR:string`: named GET argument 
-- `$ARGS_VAR_X:regex`: regex matching the name of a GET argument (>= 0.52)
 - `HEADERS `: HTTP Headers 
-- `$HEADERS_VAR:string` : named HTTP header 
-- `$HEADERS_VAR_X:regex`: regex matching a named HTTP header (>= 0.52)
 - `BODY `: POST args (and RAW_BODY)
-- `$BODY_VAR:string`: named POST argument 
-- `$BODY_VAR_X:regex`: regex matching the name of a POST argument (>= 0.52)
 - `URL`: The URL itself (before '?') 
+
+Or more specific :
+
+- `$ARGS_VAR:string`: named GET argument 
+- `$HEADERS_VAR:string` : named HTTP header 
+- `$BODY_VAR:string`: named POST argument 
+
+Sometime, regular expressions are needed (ie. variable names can vary) :
+
+- `$HEADERS_VAR_X:regex`: regex matching a named HTTP header (>= 0.52)
+- `$ARGS_VAR_X:regex`: regex matching the name of a GET argument (>= 0.52)
+- `$BODY_VAR_X:regex`: regex matching the name of a POST argument (>= 0.52)
+
+A matchzone can be restricted to a specific URL :
+(_but is not a zone on its own_)
+
 - `$URL:string`: restricted to this url
 - `$URL_X:regex`: restricted to url matching regex (>= 0.52)
+
+Extra, more specific, match-zones :
 - `FILE_EXT`: Filename (in a multipart POST containing a file)
 - `RAW_BODY`: A raw, unparsed representation of the BODY of a http request (>= 0.55rc0)
+
+
+### Match Zone
+
+A matchzone is a combination of one or several zone with an optional url.
+
+In most situations, variable name and url can be predicted, and a static mz can be created :
+
+[[Images/mz_str.png|StaticMatchZone]]
+
+When regular expressions are needed :
+
+[[Images/mz_str.png|StaticMatchZone]]
+
+*note:* You CANNOT mix regex (`$URL_X`) and static (`$ARGS_VAR`) in a rule.
 
 *$URL* and *$URL_X* are only used to restrict the scope of a matchzone, and are not specifying the zone.
 
@@ -47,4 +73,6 @@ _pattern 'Y' will be matched against *any* GET and POST arguements as long as UR
 
 ### Regex vs String
 
-Matchzones composed of static (`$*_VAR:` `$URL:`) matchzones are stored in hashtables, and thus optimal. Regex matchzones (`$*_VAR_X:` `$URL_X:`) require more runtime processing. It is *not* possible to mix static and regex matchzone in a same rule/whitelist : `mz:$ARGS_VAR_X:^foo$|$URL:/x` or `mz:$URL_X:/foo|$ARGS_VAR:x` are wrong.
+Matchzones composed of static (`$*_VAR:` `$URL:`) matchzones are stored in hashtables, and thus optimal. 
+Regex matchzones (`$*_VAR_X:` `$URL_X:`) require more runtime processing. 
+It is *not* possible to mix static and regex matchzone in a same rule/whitelist : `mz:$ARGS_VAR_X:^foo$|$URL:/x` or `mz:$URL_X:/foo|$ARGS_VAR:x` are wrong.
