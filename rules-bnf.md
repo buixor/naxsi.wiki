@@ -33,7 +33,7 @@ Match pattern can be a regular expression, a string match, or a call to a lib (l
 Using plain string match when possible is recommended, as it's way faster.
 All strings *must* be lowercase, since naxsi's matches are case insensitive.
 
-#### Score (s:...)
+### Score (s:...)
 
 [[Images/score.png|Score-Diagram]]
 
@@ -41,7 +41,7 @@ All strings *must* be lowercase, since naxsi's matches are case insensitive.
 A rule can as well directly specifiy an action such a BLOCK (blocks the request in non-learning mode) or DROP (blocks the request **even** in learning mode)
 Named scores are later handled by [CheckRules](checkrules-bnf).
 
-#### MatchZone (mz:...)
+### MatchZone (mz:...)
 
 Please refer to [Match Zones](matchzones-bnf) for details.
 
@@ -76,7 +76,7 @@ Whitelists for `RAW_BODY` rules are actually written just like normal body rules
 BasicRule wl:4241 "mz:$URL:/rata|BODY";
 ```
 
-#### Human readable message (msg:...)
+### Human readable message (msg:...)
 
 **msg** is a string describing the pattern. This is mostly used for analyzing and to have some human-understandable text.
 
