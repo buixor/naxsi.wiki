@@ -33,9 +33,19 @@ A matchzone can be restricted to a specific URL :
 - `$URL:string`: restricted to this url
 - `$URL_X:regex`: restricted to url matching regex (>= 0.52)
 
-Extra, more specific, match-zones :
+
+A matchzone that targets BODY,HEADERS,ARGS can add "|NAME" to *specify* the target is not 
+the content of a variable, but its name itself. 
+
+It is useful in specific context (ie. whitelist `[ ]` in form var names on url /foo)
+
+`BasicRule  id:1310,1311 "mz:$URL:/foo|BODY|NAME";`
+
+
+more specific, match-zones :
 - `FILE_EXT`: Filename (in a multipart POST containing a file)
 - `RAW_BODY`: A raw, unparsed representation of the BODY of a http request (>= 0.55rc0)
+
 
 
 ### Match Zone
