@@ -10,10 +10,10 @@
       - [ ] http block
       - [ ] location block
     - [x] [whitelists](whitelists-bnf)
-    - [x] rules
-    - [x] checkrules
+    - [x] [rules](rules-bnf)
+    - [x] [checkrules](checkrules-bnf)
     - [ ] requestdenied
-    - [x] zoom : matchzones
+    - [x] [zoom : matchzones](matchzones-bnf)
  4. Naxsi Daily
     - [ ] nxapi/nxtool
     - [ ] spike
@@ -23,8 +23,8 @@
     - [ ] libinjection integration
     - [ ] json support
  6. Examples
-    - [x] whitelists examples
-    - [x] rules examples
+    - [x] [whitelists examples](whitelists-examples)
+    - [x] [rules examples](rules-examples)
  7. Going deeper
     - [ ] Understanding naxsi logs
 
