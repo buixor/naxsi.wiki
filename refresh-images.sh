@@ -1,3 +1,4 @@
+rm -rf Images/*
 mv ~/Downloads/naxsi-rules.zip .
 unzip naxsi-rules.zip
 mv diagram/*.png Images/

@@ -7,11 +7,9 @@ ie. DROP any request containing the string 'zz' in *any* GET or POST argument :
 
 Rules can be present at `location` level (BasicRule) or at `http` level (MainRule). 
 
-Rules have the following syntax :
+Rules have the following schema :
 
-[[Images/rule_macro.png|Rule-macro]]
-
-[Rule Schema](Images/Rule.png)
+[[Images/rule.png|Rule]]
 
 Everything must be quoted with double quotes, except the id part.
 
@@ -45,10 +43,11 @@ In rules, all matchzones but `$URL*:` are treated as *OR* conditions :
 
 `MainRule id:4242 str:z "mz:$ARGS_VAR:X|BODY";`
 
-means pattern 'z' will be searched in GET var 'X' and *all* BODY vars.
+pattern 'z' will be searched in GET var 'X' and *all* BODY vars.
 
+`MainRule id:4242 str:z "mz:$ARGS_VAR:X|BODY|$URL_X:^/foo";`
 
-
+pattern 'z' will be searched in GET var 'X' and all BODY vars *as long as* URL starts with `/foo`.
 
 Starting from naxsi **0.55rc0**, for unknown content-types, you can use the `RAW_BODY` match-zone. `RAW_BODY` rules looks like that:
 
@@ -69,22 +68,6 @@ Whitelists for `RAW_BODY` rules are actually written just like normal body rules
 BasicRule wl:4241 "mz:$URL:/rata|BODY";
 ```
 
-### Valid *mz*
-
-- **URL** Full URI (server-path of a request)
-- **ARGS** Request-Arguments (all the things behind the `?` character in a GET-Request)
-- **BODY** Request-Data from a POST-Request
-- **HEADERS**
-- **$HEADERS_VAR:[value]**  any HTTP-HEADERS-var that is available, eg
-    - **$HEADERS_VAR:User-Agent**
-    - **$HEADERS_VAR:Cookie**
-    - **$HEADERS_VAR:Content-Type**
-    - **$HEADERS_VAR:Connection**
-    - **$HEADERS_VAR:Accept-Encoding**
-- **FILE_EXT** Filename (in a multipart POST containing a file)
-
-For rules, each item of the match zone is considered inclusive **OR** (with the exception of $URL / $URL_X that **must** be satisfied if present in match-zone).
-
 #### Human readable message (msg:...)
 
 **msg** is a string describing the pattern. This is mostly used for analyzing and to have some human-understandable text.
@@ -103,22 +86,3 @@ Score is applied when the rule doesn't match :
 ```
 MainRule negative "rx:multipart/form-data|application/x-www-form-urlencoded" "msg:Content is neither mulipart/x-www-form.." "mz:$HEADERS_VAR:Content-type" "s:$EVADE:4" id:1402;
 ```
-
-# Examples
-
-This will look for the string `Submit=Run` on the url `/script`, with the *POST* variable `Submit` present:
-```
-MainRule "msg:detection Submit=Run in POST" "str:Submit=Run" "mz:$URL:/script|$BODY_VAR:Submit" "s:$ATTACK" id: 1230001;
-```
-
-This will look for accesses on the `/hidden.html` url:
-```
-MainRule "msg:detection URL-Access" "str:/hidden.html" "mz:URL" "s:$ATTACK" id:1230002;
-```
-
-This will detect the string `jjoplmh` in the `cms` *GET* variable:
-```
-MainRule "str:jjoplmh" "msg:Possible Wordpress-Plugin-Backdoor detected" "mz:$ARGS_VAR:cms" "s:$UWA:8" id:42000347;
-```
-
-naxsi_core.rules contains examples of rules. See as well mex's [[Doxi rules | https://bitbucket.org/lazy_dogtown/doxi-rules]] for more rules examples (doxi is third party rules that will focus on emerging threats).
