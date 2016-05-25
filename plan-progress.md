@@ -9,7 +9,7 @@
     - [ ] global configuration overview
       - [ ] http block
       - [ ] location block
-    - [x] whitelists
+    - [x] (/whitelists-bnf)
     - [x] rules
     - [x] checkrules
     - [ ] requestdenied
