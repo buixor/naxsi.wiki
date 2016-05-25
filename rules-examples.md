@@ -43,7 +43,7 @@ BasicRule "str:http://www.shadowysite.com/" "msg:Bad referer" "mz:$HEADERS_VAR:r
 
 ### Blocking dangerous directories
 
-ie. following CVE-2015-2067 on magento's plugin "magmi", you want to block access to the plugin :
+ie. following [CVE-2015-2067](http://cve.circl.lu/cve/CVE-2015-2067) on magento's plugin "magmi", you want to block access to the plugin :
 
 ```
 MainRule "str:/magmi/" "msg:Access to magmi folder" "mz:URL" "s:$UWA:8" id:42000400;
