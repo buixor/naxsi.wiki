@@ -42,4 +42,8 @@ rule	      ::=
 	      ('$LABEL:SCORE')+
 	      )
 	      'mz:MATCHZONE'
-	      
+
+whitelist     ::=
+	      ('MainRule' | 'BasicRule' | 'main_rule' | 'basic_rule')
+	      'wl:' ('X' | '-X' | 'X,Y...' | '-X,-Y...' )
+	      'mz:MATCHZONE'
