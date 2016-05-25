@@ -26,7 +26,7 @@
     - [x] [whitelists examples](whitelists-examples)
     - [x] [rules examples](rules-examples)
  7. Going deeper
-    - [ ] Understanding naxsi logs
+    - [x] [Understanding naxsi logs](naxsilogs)
     - [ ] Dynamic Modifiers
     - [ ] Naxsi internal rules
 
