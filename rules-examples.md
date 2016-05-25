@@ -2,7 +2,15 @@ Go to [Rules Explanation](rules-bnf)
 
 
 [generic rules](#generic-rules)
-
+[Blocking "bad" user agents](#blocking-bad-user-agents)
+[Blocking "bad" referers](#blocking-bad-referers)
+[Blocking dangerous directories](#blocking-dangerous-directories)
+[Virtual patching : Simple/Generic XSS](#simplegeneric-xss)
+[Virtual patching : Simple/Generic (wider) XSS](#simplegeneric-wider-xss)
+[Virtual patching : Simple/Generic File Upload](#simplegeneric-file-upload)
+[Raw Body rules](#raw-body)
+[LibInjection (XSS) Virtual Patching (>= 0.55rc1)](#libinjection-xss-virtual-patching)
+[LibInjection (SQL) Virtual Patching (>= 0.55rc1)](#libinjection-sql-virtual-patching)
 
 ## 'generic' rules
 
@@ -83,7 +91,9 @@ See [RAW_BODY](zoom-rawbody) for details on RAW_BODY behaviour.
 MainRule "id:4241" "s:DROP" "str:RANDOMTHINGS" "mz:RAW_BODY";
 ```
 
-### LibInjection (XSS) Virtual Patching (>= 0.55rc1)
+### LibInjection (XSS) Virtual Patching
+
+(>= 0.55rc1)
 
 Will drop any request for which libinjection detects content of GET var `foo` as an XSS.
 
@@ -91,7 +101,9 @@ Will drop any request for which libinjection detects content of GET var `foo` as
 MainRule "id:4241" "s:DROP" "d:libinj_xss" "mz:$ARGS_VAR:foo";
 ```
 
-### LibInjection (SQL) Virtual Patching (>= 0.55rc1)
+### LibInjection (SQL) Virtual Patching
+
+(>= 0.55rc1)
 
 Will drop any request for which libinjection detects content of GET var `foo` as an SQLi.
 
