@@ -14,6 +14,7 @@
    - requestdenied
    * zoom: match-zones
    * zoom: parsing-json
+   * zoom: libinjection
    * zoom: RAW_BODY
    * Examples: Whitelists
    * Examples: Rules
@@ -21,7 +22,6 @@
    - learning tools
    - naxsi dynamic modifiers
    - reading naxsi logs
-   - libinjection integration
  * Extra(s)
    - ...
   

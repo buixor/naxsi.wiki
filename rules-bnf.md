@@ -1,4 +1,4 @@
-### Rules
+# Rules
 
 Rules are meant to search for patterns in parts of a request to detect attacks.
 
@@ -13,13 +13,13 @@ Rules have the following schema :
 
 Everything must be quoted with double quotes, except the id part.
 
-## ID (id:...)
+### ID (id:...)
 
 `id:num` is the *unique* numerical ID of the rule, that will be used in `NAXSI_FMT` or whitelists.
 
 IDs inferior to `1000` are reserved for naxsi internal rules (protocol mismatch etc.)
 
-#### Match Pattern
+### Match Pattern
 
 [[Images/sig.png|Sig-Digram]]
 
@@ -33,7 +33,14 @@ IDs inferior to `1000` are reserved for naxsi internal rules (protocol mismatch 
 Using plain string match when possible is recommended, as it's way faster.
 All strings *must* be lowercase, since naxsi's matches are case insensitive.
 
-#### **mz:** (MatchZones)
+#### Score (s:...)
+
+[[Images/score.png|Score-Diagram]]
+
+**s** is the score section. You can create "named" counters: `s:$FOOBAR:4` will increase counter `$FOOBAR` value by 4. One rule can increase several scores: `s:$FOO:4,$BAR:8` will increase both `$FOO` by `4` and `$BAR` by `8`. A rule can as well directly specifiy an action such a BLOCK (blocks the request in non-learning mode) or DROP (blocks the request **even** in learning mode)
+
+
+#### MatchZone (mz:...)
 
 Please refer to [Match Zones](matchzones-bnf) for details.
 
@@ -72,13 +79,7 @@ BasicRule wl:4241 "mz:$URL:/rata|BODY";
 
 **msg** is a string describing the pattern. This is mostly used for analyzing and to have some human-understandable text.
 
-#### Score section (s:...)
-
-[[Images/score.png|Score-Diagram]]
-
-**s** is the score section. You can create "named" counters: `s:$FOOBAR:4` will increase counter `$FOOBAR` value by 4. One rule can increase several scores: `s:$FOO:4,$BAR:8` will increase both `$FOO` by `4` and `$BAR` by `8`. A rule can as well directly specifiy an action such a BLOCK (blocks the request in non-learning mode) or DROP (blocks the request **even** in learning mode)
-
-## Negative Keyword (negative)
+### Negative Keyword (negative)
 
 **negative** is a keyword that can be used to make a negative rule.
 Score is applied when the rule doesn't match :
