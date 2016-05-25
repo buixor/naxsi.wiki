@@ -1,7 +1,7 @@
 Go to [Rules Explanation](rules-bnf)
 
 
-generic rule
+[generic rule](rules-examples#generic-rule)
 practice : blocking specific file access
 practice : detecting skids
 vpatch : specific arg on specific url
