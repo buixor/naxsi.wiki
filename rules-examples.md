@@ -1,5 +1,16 @@
 Go to [Rules Explanation](rules-bnf)
 
+
+generic rule
+practice : blocking specific file access
+practice : detecting skids
+vpatch : specific arg on specific url
+vpatch : specific arg on wide url
+vpatch : blocking SQL with libinjection
+vpatch : blocking XSS with libinjection
+
+
+
 ## 'generic' rules
 
 Search for string `0x` in any POST/PUT arg, any part of the URL, any GET arg, or the HTTP header named `cookie` (extracted from naxsi_core.rules). If rule matches, `$SQL` score is increased by 2. Rule can be whitelisted via id `1002`.
