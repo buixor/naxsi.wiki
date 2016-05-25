@@ -59,7 +59,7 @@ Virtual patching usually aims at protecting a vulnerable software from exploitat
 There is a reflected XSS in GET variable "foo" on URL "/target" :
 
 ```
-MainRule id:4242 "str:<" "msg:xss #1" "mz:$ARGS_VAR:foo|$URL:/target" s:DROP;
+MainRule id:4242 "str:<" "msg:xss (angle bracket)" "mz:$ARGS_VAR:foo|$URL:/target" s:DROP;
 ```
 
 This rule will stop any request containing the character '<' at the targeted location.
@@ -70,7 +70,7 @@ This rule will stop any request containing the character '<' at the targeted loc
 There is a reflected XSS in GET variable "foo" on all product URLs :
 
 ```
-MainRule id:4242 "str:<" "msg:xss #1" "mz:$ARGS_VAR_X:^foo$|$URL_X:^/product/[0-9]+/product$" s:DROP;
+MainRule id:4242 "str:<" "msg:xss (angle bracket)" "mz:$ARGS_VAR_X:^foo$|$URL_X:^/product/[0-9]+/product$" s:DROP;
 ```
 
 
