@@ -30,10 +30,14 @@ Disable rule `#1000` in all GET argument NAMES (only name, not content):
 BasicRule wl:1000 "mz:ARGS|NAME";
 ```
 
+Disable rule `#1000` in all GET argument NAMES (only name, not content) for url `/bar`:
+ 
+```
+BasicRule wl:1000 "mz:$URL:/bar|ARGS|NAME";
+```
 
-### Regex Whitelist Examples
 
-Available only in [naxsi 0.52]( https://github.com/nbs-system/naxsi/releases/tag/0.52 ) and later.
+### Regex Whitelist Examples (>= 0.52)
 
 Disable rule `#1000` in all GET arguments containing `meh`:
 
