@@ -34,10 +34,10 @@ A matchzone can be restricted to a specific URL :
 - `$URL_X:regex`: restricted to url matching regex (>= 0.52)
 
 
-A matchzone that targets BODY,HEADERS,ARGS can add "|NAME" to *specify* the target is not 
+A matchzone that targets BODY,HEADERS,ARGS can add `|NAME` to *specify* the target is not 
 the content of a variable, but its name itself. 
 
-It is useful in specific context (ie. whitelist `[ ]` in form var names on url /foo)
+It is useful in specific contexts (ie. whitelist `[ ]` in form var names on url /foo)
 
 `BasicRule  id:1310,1311 "mz:$URL:/foo|BODY|NAME";`
 

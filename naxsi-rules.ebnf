@@ -2,15 +2,15 @@
  */
 
 
-mz_str	  ::=  ( ( ('ARGS' | 'BODY' | 'HEADERS' | '$ARGS_VAR:str' | '$BODY_VAR:str' | '$HEADERS_VAR:str') ('|NAME' |) ) |
+mz_str	  ::=  	 ('$URL:str' |)  
+	  	 ( ( ('ARGS' | 'BODY' | 'HEADERS' | '$ARGS_VAR:str' | '$BODY_VAR:str' | '$HEADERS_VAR:str') ('|NAME' |) ) |
 	       	 ('URL' | 'FILE_EXT' | 'RAW_BODY') )
-	       ('$URL:str' |) 
-
-mz_rx	  ::=  ( ( ('ARGS' | 'BODY' | 'HEADERS' | '$ARGS_VAR_X:rx' | '$BODY_VAR_X:rx' | '$HEADERS_VAR_X:rx') ('|NAME' |) ) |
-	       	 ('URL' | 'FILE_EXT' | 'RAW_BODY') )
-	       ('$URL_X:rx' |) 
 
 
+mz_rx	  ::=  ('$URL_X:rx' |) 
+	       ( ( ('ARGS' | 'BODY' | 'HEADERS' | '$ARGS_VAR_X:rx' | '$BODY_VAR_X:rx' | '$HEADERS_VAR_X:rx') ('|NAME' |) ) |
+	       ('URL' | 'FILE_EXT' | 'RAW_BODY') )
+	       
 
 wl	  ::= ('X' | '-X' | 'X,Y...' | '-X,-Y...')
 
@@ -22,6 +22,8 @@ msg
 pattern   ::= ('str:string' | 'rx:regex' | 'd:libinj_xss' | 'd:libinj_sql')
 
 
+keyword   ::= ('MainRule' | 'BasicRule' | 'main_rule' | 'basic_rule')
+
 score
 	  ::= (
 	      'DROP' | 'BLOCK' | 'ALLOW' | 'LOG' | 
@@ -29,3 +31,15 @@ score
 	      )
 
 
+
+
+rule	      ::=
+	      ('MainRule' | 'BasicRule' | 'main_rule' | 'basic_rule')
+	      'id:X'
+	      ('str:string' | 'rx:regex' | 'd:libinj_xss' | 'd:libinj_sql')
+	      's:' (
+	      'DROP' | 'BLOCK' | 'ALLOW' | 'LOG' | 
+	      ('$LABEL:SCORE')+
+	      )
+	      'mz:MATCHZONE'
+	      
