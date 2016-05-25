@@ -88,10 +88,30 @@ BasicRule wl:4241 "mz:$URL:/|BODY";
 
 ### FILE_EXT whitelists
 
+See [FILE_EXT](zoom-fileext) specifities first.
 
 Whitelisting rule 1337 on URL /index.html for file name will be written :
 
 ```
 BasicRule wl:1337 "mz:$URL:/index.html|FILE_EXT";
+```
+
+### JSON whitelists
+
+See [JSON](zoom-json) specifities first.
+
+JSON is handled as normal BODY, and parsed into variable when possible :
+
+```
+BasicRule wl:1302 "mz:$BODY_VAR:lol";
+```
+
+Would whitelist for the following json body :
+
+
+```
+{
+ "lol" : "foo<bar"
+}
 ```
 
