@@ -1,7 +1,7 @@
 Go to [Rules Explanation](rules-bnf)
 
 
-[generic rule](rules-examples#generic-rule)
+[generic rules](/rules-examples#generic-rules)
 practice : blocking specific file access
 practice : detecting skids
 vpatch : specific arg on specific url
@@ -19,11 +19,40 @@ Search for string `0x` in any POST/PUT arg, any part of the URL, any GET arg, or
 MainRule "str:0x" "msg:0x, possible hex encoding" "mz:BODY|URL|ARGS|$HEADERS_VAR:Cookie" "s:$SQL:2" id:1002;
 ```
 
+## Practices
+
+Sometime, you can write rules to enforce best practices or simply to deter automated attacks.
+
+
+### Blocking "bad" user agents
+```
+MainRule "str:w3af.sourceforge.net" "msg:DN SCAN w3af User Agent" "mz:$HEADERS_VAR:User-Agent" "s:$UWA:8" id:42000041 ;  
+```
+
+Block w3af user-agent  (http://w3af.org).
+
+
+### Blocking "bad" referers
+
+```
+BasicRule "str:http://www.shadowysite.com/" "msg:Bad referer" "mz:$HEADERS_VAR:referer" "s:DROP" id:20001;
+```
+
+
+### Blocking dangerous directories
+
+ie. following CVE-2015-2067 on magento's plugin "magmi", you want to block access to the plugin :
+
+```
+MainRule "str:/magmi/" "msg:Access to magmi folder" "mz:URL" "s:$UWA:8" id:42000400;
+MainRule "str:/magmi.php" "msg:Access to magmi.php" "mz:URL" "s:$UWA:8" id:42000401;
+```
+
 ## Vpatching Examples
 
 Virtual patching usually aims at protecting a vulnerable software from exploitation. 
 
-### Simple XSS
+### Simple/Generic XSS
 
 There is a reflected XSS in GET variable "foo" on URL "/target" :
 
@@ -34,7 +63,7 @@ MainRule id:4242 "str:<" "msg:xss #1" "mz:$ARGS_VAR:foo|$URL:/target" s:DROP;
 This rule will stop any request containing the character '<' at the targeted location.
 
 
-### Simple (wider) XSS
+### Simple/Generic (wider) XSS
 
 There is a reflected XSS in GET variable "foo" on all product URLs :
 
@@ -42,6 +71,40 @@ There is a reflected XSS in GET variable "foo" on all product URLs :
 MainRule id:4242 "str:<" "msg:xss #1" "mz:$ARGS_VAR_X:^foo$|$URL_X:^/product/[0-9]+/product$" s:DROP;
 ```
 
+
+### Simple/Generic File Upload
+
+Blocking asp/php file upload (part of core rules). Increases `$UPLOAD` by 8 if the string uploaded file names contains `ph` (.php / .pht ...) `.asp` or `.ht` (.htaccess ...).
+
+```
+MainRule "rx:\.ph|\.asp|\.ht" "msg:asp/php file upload!" "mz:FILE_EXT" "s:$UPLOAD:8" id:1500;
+```
+
+
+### Raw Body
+
+Raw Body zone is meant for the content-types that naxsi can't parse (XML, java serialized objects, unorthodox developments).
+See [RAW_BODY](zoom-rawbody) for details on RAW_BODY behaviour.
+
+```
+MainRule "id:4241" "s:DROP" "str:RANDOMTHINGS" "mz:RAW_BODY";
+```
+
+### LibInjection (XSS) Virtual Patching (>= 0.55rc1)
+
+Will drop any request for which libinjection detects content of GET var `foo` as an XSS.
+
+```
+MainRule "id:4241" "s:DROP" "d:libinj_xss" "mz:$ARGS_VAR:foo";
+```
+
+### LibInjection (SQL) Virtual Patching (>= 0.55rc1)
+
+Will drop any request for which libinjection detects content of GET var `foo` as an SQLi.
+
+```
+MainRule "id:4241" "s:DROP" "d:libinj_sql" "mz:$ARGS_VAR:foo";
+```
 
 
 
