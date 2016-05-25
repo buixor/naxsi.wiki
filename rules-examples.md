@@ -1,14 +1,7 @@
 Go to [Rules Explanation](rules-bnf)
 
 
-[generic rules](/rules-examples#generic-rules)
-practice : blocking specific file access
-practice : detecting skids
-vpatch : specific arg on specific url
-vpatch : specific arg on wide url
-vpatch : blocking SQL with libinjection
-vpatch : blocking XSS with libinjection
-
+[generic rules](#generic-rules)
 
 
 ## 'generic' rules
