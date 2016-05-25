@@ -41,7 +41,7 @@ As for rules, `$URL*` in match-zone is not enough to specifc the target zone.
 ### Notes
 
 - A zone (ARGS,BODY,HEADERS) can be suffixed with `|NAME`, meaning the rule matched in the name of the variable, but not its content.
-- `RAW_BODY` whitelists are written just as any `BODY` whitelist, see [[rulessyntax]] 
+- `RAW_BODY` whitelists are written just as any `BODY` whitelist, see [whitelist-examples] (Whitelist Examples)
 - A whitelist can't mix `_X` elements with `_VAR` or `$URL` items. ie:
 
 ```
