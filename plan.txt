@@ -7,17 +7,6 @@
    - installing naxsi (+ core_rules)
    - installing ES
    - installing Kibana
- * Naxsi configuration
-   - rules
-   - whitelists
-   - checkrules
-   - requestdenied
-   * zoom: match-zones
-   * zoom: parsing-json
-   * zoom: libinjection
-   * zoom: RAW_BODY
-   * Examples: Whitelists
-   * Examples: Rules
  * Naxsi usage
    - learning tools
    - naxsi dynamic modifiers
@@ -26,8 +15,4 @@
    - ...
   
 
-
-todo:
- - fix BNF rules pour s:
- - ajout de la zone RAW_BODY
 
