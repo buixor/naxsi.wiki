@@ -1,16 +1,16 @@
 Go to [Rules Explanation](rules-bnf)
 
 
-[generic rules](#generic-rules)
-[Blocking "bad" user agents](#blocking-bad-user-agents)
-[Blocking "bad" referers](#blocking-bad-referers)
-[Blocking dangerous directories](#blocking-dangerous-directories)
-[Virtual patching : Simple/Generic XSS](#simplegeneric-xss)
-[Virtual patching : Simple/Generic (wider) XSS](#simplegeneric-wider-xss)
-[Virtual patching : Simple/Generic File Upload](#simplegeneric-file-upload)
-[Raw Body rules](#raw-body)
-[LibInjection (XSS) Virtual Patching (>= 0.55rc1)](#libinjection-xss-virtual-patching)
-[LibInjection (SQL) Virtual Patching (>= 0.55rc1)](#libinjection-sql-virtual-patching)
+[generic rules](#generic-rules) \
+[Blocking "bad" user agents](#blocking-bad-user-agents) \
+[Blocking "bad" referers](#blocking-bad-referers) \
+[Blocking dangerous directories](#blocking-dangerous-directories) \
+[Virtual patching : Simple/Generic XSS](#simplegeneric-xss) \
+[Virtual patching : Simple/Generic (wider) XSS](#simplegeneric-wider-xss) \
+[Virtual patching : Simple/Generic File Upload](#simplegeneric-file-upload) \
+[Raw Body rules](#raw-body) \
+[LibInjection (XSS) Virtual Patching (>= 0.55rc1)](#libinjection-xss-virtual-patching) \
+[LibInjection (SQL) Virtual Patching (>= 0.55rc1)](#libinjection-sql-virtual-patching) \
 
 ## 'generic' rules
 
