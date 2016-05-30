@@ -2,9 +2,7 @@
  2. Setup
     - [ ] compiling nginx+naxsi
     - [ ] basic nginx/naxsi configuration
-    - [ ] installing ElasticSearch
     - [ ] installing nxapi
-    - [ ] installing kibana
  3. Naxsi Configuration Directives
     - [ ] global configuration overview
       - [ ] http block
