@@ -15,13 +15,13 @@
     - [ ] requestdenied
     - [x] [zoom : matchzones](matchzones-bnf)
  4. Naxsi Daily
-    - [ ] nxapi/nxtool
-    - [ ] spike
+    - [ ] [nxapi/nxtool](http://github.com/nbs-system/nxapi)
+    - [ ] [spike](http://github.com/nbs-system/spike)
     - [ ] ES/Kibana
  5. Naxsi Extras
-    - [ ] Raw Body Parsing
-    - [ ] libinjection integration
-    - [ ] json support
+    - [x] Raw Body Parsing
+    - [x] [libinjection integration](libinjection-integration)
+    - [x] json support
  6. Examples
     - [x] [whitelists examples](whitelists-examples)
     - [x] [rules examples](rules-examples)

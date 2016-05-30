@@ -53,3 +53,4 @@ This feature is provided by [[DynamicModifiers]].
 IDs inferior `1000` are reserved for [[naxsi internal rules|internal_rules]], which are usually related to protocol sanity and things that cannot be expressed through regular expressions or string matches.
 
 Think twice before whitelisting one of those IDs, as it might partially/totally disable naxsi.
+
