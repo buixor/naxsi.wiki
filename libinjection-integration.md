@@ -1,6 +1,6 @@
 # Libinjection integration
 
-libinjection (TBD: plan9 link) is a 3rd party library aiming at detecting SQL injections (sqli) and cross-site scripting (xss) by tokenization. This library is integrated within naxsi for two purposes :
+[libinjection](https://github.com/client9/libinjection) is a 3rd party library (developped by client9) aiming at detecting SQL injections (sqli) and cross-site scripting (xss) by tokenization. This library is integrated within naxsi for two purposes :
  - generic detection of xss/sqli
  - virtual patching
 
