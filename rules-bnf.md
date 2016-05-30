@@ -21,7 +21,7 @@ IDs inferior to `1000` are reserved for naxsi internal rules (protocol mismatch 
 
 ### Match Pattern
 
-[[Images/sig.png|Sig-Digram]]
+[[Images/pattern.png|Sig-Digram]]
 
 Match pattern can be a regular expression, a string match, or a call to a lib (libinjection) :
 
