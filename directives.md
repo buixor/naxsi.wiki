@@ -87,7 +87,7 @@ A directive to enable [libinjection's sqli detection](libinjection-integration) 
 ## naxsi_extensive_log
  * context: server
  
-A flag that can be set at [runtime](runtime-modifiers) to enable [naxsi extensive logs](naxsilogs#exlog).
+A flag that can be set at [runtime](runtime-modifiers) to enable [naxsi extensive logs](naxsilogs#naxsi_exlog).
 
 ```
 server {

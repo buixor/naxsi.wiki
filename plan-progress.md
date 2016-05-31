@@ -11,6 +11,7 @@
     - [x] [rules](rules-bnf)
     - [x] [checkrules](checkrules-bnf)
     - [ ] requestdenied
+    - [ ] [naxsi directives index](directives)
     - [x] [zoom : matchzones](matchzones-bnf)
  4. Naxsi Daily
     - [ ] [nxapi/nxtool](http://github.com/nbs-system/nxapi)

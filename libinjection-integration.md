@@ -6,7 +6,7 @@
 
 ### Generic Detection
 
-libinjection generic detection *must* be explicitely enabled using specific directives : [LibInjectionXss](directives#libinjecitonxss) or [LibInjectionSql](directives#libinjecitonsql). It can as well be enabled at runtime using [dynamicmodifiers] : `naxsi_flag_libinjection_xss` and `naxsi_flag_libinjection_sql`.
+libinjection generic detection *must* be explicitely enabled using specific directives : [LibInjectionXss](directives#libinjectionxss) or [LibInjectionSql](directives#libinjectionsql). It can as well be enabled at runtime using [dynamicmodifiers] : `naxsi_flag_libinjection_xss` and `naxsi_flag_libinjection_sql`.
 
  * Generic libinjection_xss rule has internal id 18 and increases named score `$LIBINJECTION_XSS` of 8 per match.
 
