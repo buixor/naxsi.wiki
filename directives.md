@@ -58,13 +58,13 @@ LearningMode;
  * alias: check_rule
  * context: location
 
-See [CheckRule](checkrule)
+See [CheckRule](checkrules-bnf)
 
 ## BasicRule
  * alias: basic_rule
  * context: location
 
-A directive used to declare a [rule](rule-bnf) or a [whitelist](whitelist-bnf).
+A directive used to declare a [rule](rules-bnf) or a [whitelist](whitelist-bnf).
 
 ## MainRule
  * alias: main_rule
