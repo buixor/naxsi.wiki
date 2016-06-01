@@ -39,7 +39,7 @@ Learning tools uses this at his advantage. Extensive log is enabled by adding th
 set $naxsi_extensive_log 1;
 ```
 
-This feature is provided by [[DynamicModifiers]].
+This feature is provided by [[runtime-modifiers]].
 
 ```
 2013/05/30 20:47:05 [debug] 10804#0:*1 NAXSI_EXLOG: ip=127.0.0.1&server=127.0.0.1&uri=/&id=1302&zone=ARGS&var_name=a&content=a<>bcd
@@ -50,7 +50,7 @@ This feature is provided by [[DynamicModifiers]].
 
 "User defined" rules are supposed to have IDs > `1000`.
 
-IDs inferior `1000` are reserved for [[naxsi internal rules|internal_rules]], which are usually related to protocol sanity and things that cannot be expressed through regular expressions or string matches.
+IDs inferior `1000` are reserved for [naxsi internal rules](internal-rules), which are usually related to protocol sanity and things that cannot be expressed through regular expressions or string matches.
 
 Think twice before whitelisting one of those IDs, as it might partially/totally disable naxsi.
 
