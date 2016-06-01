@@ -87,3 +87,13 @@ Because of a potential impact on performance, use this with caution. Naxsi will 
 
 See [naxsi logs](naxsilogs) for more details.
 
+
+### naxsi_flag_libinjection_sql
+
+If set to "1", naxsi will pass every parsed content to [libinjection](libinjection-integration) and ask for SQL injection detection.
+If the libinjection matches, internal rule [libinjection_sql is fired ](internal-rules#libinjection_sql).
+
+### naxsi_flag_libinjection_xss
+
+If set to "1", naxsi will pass every parsed content to [libinjection](libinjection-integration) and ask for XSS detection.
+If the libinjection matches, internal rule [libinjection_xss is fired ](internal-rules#libinjection_xss).
