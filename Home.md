@@ -27,6 +27,7 @@
     - [x] [rules examples](rules-examples)
  7. Going deeper
     - [x] [Understanding naxsi logs](naxsilogs)
-    - [ ] Dynamic Modifiers
-    - [ ] Naxsi internal rules
+    - [x] [Runtime Modifiers](runtime-modifiers)
+    - [x] [Naxsi internal rules](internal-rules)
+
 
