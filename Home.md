@@ -4,9 +4,6 @@
     - [ ] [Basic nginx/naxsi configuration](naxsi-setup)
     - [ ] installing nxapi
  3. Naxsi Configuration Directives
-    - [ ] global configuration overview
-      - [ ] http block
-      - [ ] location block
     - [x] [whitelists](whitelists-bnf)
     - [x] [rules](rules-bnf)
     - [x] [checkrules](checkrules-bnf)
