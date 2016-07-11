@@ -1,7 +1,7 @@
  1. Introduction
  2. Setup
-    - [ ] compiling nginx+naxsi
-    - [ ] basic nginx/naxsi configuration
+    - [ ] [compiling nginx+naxsi](naxsi-compil)
+    - [ ] [Basic nginx/naxsi configuration](naxsi-setup)
     - [ ] installing nxapi
  3. Naxsi Configuration Directives
     - [ ] global configuration overview
@@ -29,5 +29,8 @@
     - [x] [Understanding naxsi logs](naxsilogs)
     - [x] [Runtime Modifiers](runtime-modifiers)
     - [x] [Naxsi internal rules](internal-rules)
+ 8. Integration
+    - [ ] [Fail2Ban integration](integration-fail2ban)
+    - [ ] [AppArmor profile for naxsi](integration-apparmor)
 
 
