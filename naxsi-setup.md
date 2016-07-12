@@ -1,5 +1,6 @@
 # Basic Setup
 
+
 ### Architecture of naxsi configuration
 
   * **http {}** level : `include naxsi_core.rules`
@@ -15,5 +16,59 @@
     * return HTTP error code, post-processing ...
 
 
+### Example configuration
 
-    
+```
+#Only for nginx's version with modular support
+load_module /../modules/ngx_http_naxsi_module.so;
+events {
+ ...
+}
+http {
+ include /tmp/naxsi_ut/naxsi_core.rules;
+ ...
+ server {
+  listen ...;
+  server_name  ...;
+  location / {
+   #Enable naxsi
+   SecRulesEnabled;
+   #Enable learning mide
+   LearningMode;
+   #Define where blocked requests go
+   DeniedUrl "/50x.html"; 
+   #CheckRules, determining when naxsi needs to take action
+   CheckRule "$SQL >= 8" BLOCK;
+   CheckRule "$RFI >= 8" BLOCK;
+   CheckRule "$TRAVERSAL >= 4" BLOCK;
+   CheckRule "$EVADE >= 4" BLOCK;
+   CheckRule "$XSS >= 8" BLOCK;
+   #naxsi logs goes there
+   error_log /.../foo.log;
+   ...
+  }
+  error_page   500 502 503 504  /50x.html;
+  #This is where the blocked requests are going
+  location = /50x.html {
+  return 418; #I'm a teapot \o/
+  }
+ }
+}
+```
+
+### Next steps
+
+Next step is learning, however, before jumping there, ensure that you have :
+ * A nginx as a webserver or a RP
+ * Naxsi installed and in learning mode
+ * If you perform a request such as `curl 'http://127.0.0.1:4242/?a=<>'`, you should see a [NAXSI_FMT](naxsilogs#naxsi_fmt) in your logs :
+   `2016/07/12 13:27:04 [error] 14492#0: *1 NAXSI_FMT: ip=127.0.0.1&server=127.0.0.1&uri=/&learning=1&vers=0.55rc2&total_processed=1&total_blocked=1&block=1&cscore0=$XSS&score0=16&zone0=ARGS&id0=1302&var_name0=a&zone1=ARGS&id1=1303&var_name1=a, client: 127.0.0.1, server: localhost, request: "GET /?a=<> HTTP/1.1", host: "127.0.0.1:4242"`
+
+
+### Learning, log-injection, ElasticSearch, Kibana
+
+The ElasticSearch/Kibana part is optional, but provides a great comfort and way to visualize "what's going on".
+
+[[Images/naxsi workflow.png|Global Workflow]]
+
+
