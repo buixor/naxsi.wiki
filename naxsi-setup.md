@@ -88,4 +88,30 @@ Here is an exemple of what it might look like in production :
 
 
 
+### Configuration - NXTOOL
+
+As stated in dedicated documentation, nxtool comes with a `json` file specifying ES location, index etc.
+
+```
+"elastic" : {
+ "host" : "127.0.0.1:9200",
+ "index" : "nxapi",
+ "doctype" : "events",
+ "default_ttl" : "7200",
+ "max_size" : "1000",
+ "version" : "2"
+},
+```
+
+Once configured, and admiting it runs on the same machine on nginx, you can start injecting logs into ES :
+
+`nxtool.py --fifo /tmp/naxsi_pipe --no-timeout`
+_(here, nginx is being told to write logs to /tmp/naxsi_pipe which is a FIFO created by nxtool)_
+
+### Configuration - Kibana
+
+Now, you should be able to configure Kibana to setup a dashboard to visualize your naxsi datas.
+
+This is left as an exercise to the reader, see [https://www.elastic.co/guide/en/kibana/current/dashboard.html](Creating Kibana Dashboard)
+
 
