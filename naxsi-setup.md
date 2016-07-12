@@ -74,10 +74,11 @@ The ElasticSearch/Kibana part is optional, but provides a great comfort and way 
 
 ### Components
 
-Nxtool setup can be found here (__tl;dr: python setup.py install, or `./nxtool.py -c nxapi.json -x`__)
-  * [[https://github.com/nbs-system/naxsi/tree/master/nxapi#prequisites|NxTool]]
+Nxtool setup can be found here 
+(_tl;dr: python setup.py install, or `./nxtool.py -c nxapi.json -x`_)
+  * [https://github.com/nbs-system/naxsi/tree/master/nxapi#prequisites](NxTool)
 
 Kibana (4 atm of writting) can be downloaded here :
- * [[https://www.elastic.co/downloads/kibana|Kiban Website]]
+ * [https://www.elastic.co/downloads/kibana](Kiban Website)
 
 
