@@ -1,13 +1,13 @@
  1. Introduction
  2. Setup
-    - [ ] [compiling nginx+naxsi](naxsi-compil)
-    - [ ] [Basic nginx/naxsi configuration](naxsi-setup)
-    - [ ] installing nxapi
+    - [x] [compiling nginx+naxsi](naxsi-compil)
+    - [x] [Basic nginx/naxsi configuration](naxsi-setup)
+    - [x] [installing nxapi](https://github.com/nbs-system/naxsi/tree/master/nxapi)
  3. Naxsi Configuration Directives
     - [x] [whitelists](whitelists-bnf)
     - [x] [rules](rules-bnf)
     - [x] [checkrules](checkrules-bnf)
-    - [ ] requestdenied
+    - [x] [requestdenied](requestdenied-bnf)
     - [x] [naxsi directives index](directives)
     - [x] [zoom : matchzones](matchzones-bnf)
  4. Naxsi Daily
@@ -27,7 +27,7 @@
     - [x] [Runtime Modifiers](runtime-modifiers)
     - [x] [Naxsi internal rules](internal-rules)
  8. Integration
-    - [ ] [Fail2Ban integration](integration-fail2ban)
-    - [ ] [AppArmor profile for naxsi](integration-apparmor)
+    - [x] [Fail2Ban integration](integration-fail2ban)
+    - [x] [AppArmor profile for naxsi](integration-apparmor)
 
 
