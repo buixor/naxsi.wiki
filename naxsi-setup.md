@@ -69,6 +69,6 @@ Next step is learning, however, before jumping there, ensure that you have :
 
 The ElasticSearch/Kibana part is optional, but provides a great comfort and way to visualize "what's going on".
 
-[[Images/naxsi-workflow.svg|Global Workflow]]
+[[Images/naxsi-workflow.png|Global Workflow]]
 
 
