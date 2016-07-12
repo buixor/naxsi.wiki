@@ -81,4 +81,11 @@ Nxtool setup can be found here
 Kibana (4 atm of writting) can be downloaded here :
  * [kibana website](https://www.elastic.co/downloads/kibana)
 
+Once this two steps are done, you should be able to inject naxsi logs into ElasticSearch with NxTool.
+Here is an exemple of what it might look like in production :
+
+[[Images/kibana.png|Kibana Dashboard]]
+
+
+
 
